@@ -96,6 +96,7 @@ export const MAIN_ROUTES = [
     outputPath: '404.html',
     title: 'Page Not Found — Boonyakorn Tanrattanakorn',
     description: 'The requested page could not be found.',
+    noindex: true,
     componentKey: '404',
     component: NotFoundPage,
     getProps: () => ({}),
@@ -105,7 +106,8 @@ export const MAIN_ROUTES = [
 export const PROJECT_DETAIL_ROUTE = {
   componentKey: 'project-detail',
   component: ProjectDetailPage,
-  getTitle: (props = {}) => `${props.title || props.slug || 'Project'} — Project`,
+  getTitle: (props = {}) =>
+    `${props.title || props.slug || 'Project'} — Boonyakorn Tanrattanakorn`,
   getDescription: (props = {}) => props.summary || `${props.title || props.slug} case study`,
   getProps: (project) => {
     const slug = project.slug || project.id;
@@ -134,6 +136,7 @@ export function getMainPages() {
     outputPath: route.outputPath,
     title: route.title,
     description: route.description,
+    noindex: Boolean(route.noindex),
     componentKey: route.componentKey,
     component: route.component,
     props: route.getProps(),

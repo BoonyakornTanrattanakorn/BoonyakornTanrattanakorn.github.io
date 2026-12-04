@@ -12,7 +12,7 @@ describe('dev mode and client-side routing resolution', () => {
       expect(r1.componentKey).toBe('home');
       expect(r1.props.skills.length).toBeGreaterThan(0);
       expect(r1.props.skills).toEqual(ALL_SKILLS);
-      expect(r1.props.projectCount).toBe(9);
+      expect(r1.props.projectCount).toBe(ALL_PROJECTS.length);
 
       const r2 = resolveRouteFromPath('/index.html', '/');
       expect(r2.componentKey).toBe('home');
@@ -82,15 +82,16 @@ describe('dev mode and client-side routing resolution', () => {
 
   describe('Vite dev server static asset serving', () => {
     let devServer;
-    const devPort = 5195;
+    let devPort;
 
     beforeAll(async () => {
       devServer = await createServer({
         configFile: './vite.config.js',
         optimizeDeps: { noDiscovery: true, include: [] },
-        server: { port: devPort },
+        server: { host: '127.0.0.1', port: 0 },
       });
       await devServer.listen();
+      devPort = devServer.httpServer.address().port;
     });
 
     afterAll(async () => {
@@ -100,20 +101,20 @@ describe('dev mode and client-side routing resolution', () => {
     });
 
     it('serves profile avatar with image/jpeg content type', async () => {
-      const res = await fetch(`http://localhost:${devPort}/assets/avatar.jpg`);
+      const res = await fetch(`http://127.0.0.1:${devPort}/assets/avatar.jpg`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toContain('image/jpeg');
     });
 
     it('serves project media (e.g. SPH poster) with correct image content type', async () => {
       const posterUrl = getProjectMedia('sph-simulator', 'sph-poster.png');
-      const res = await fetch(`http://localhost:${devPort}${posterUrl}`);
+      const res = await fetch(`http://127.0.0.1:${devPort}${posterUrl}`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toContain('image/png');
     });
 
     it('serves CV HTML document with text/html content type', async () => {
-      const res = await fetch(`http://localhost:${devPort}${withBase(PROFILE.cv.html, '/')}`);
+      const res = await fetch(`http://127.0.0.1:${devPort}${withBase(PROFILE.cv.html, '/')}`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toContain('text/html');
       const text = await res.text();
@@ -121,19 +122,19 @@ describe('dev mode and client-side routing resolution', () => {
     });
 
     it('serves CV PDF document with application/pdf content type', async () => {
-      const res = await fetch(`http://localhost:${devPort}${withBase(PROFILE.cv.pdf, '/')}`);
+      const res = await fetch(`http://127.0.0.1:${devPort}${withBase(PROFILE.cv.pdf, '/')}`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toContain('application/pdf');
     });
 
     it('serves favicon with image/svg+xml content type', async () => {
-      const res = await fetch(`http://localhost:${devPort}/favicon.svg`);
+      const res = await fetch(`http://127.0.0.1:${devPort}/favicon.svg`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toContain('image/svg+xml');
     });
 
     it('serves meshopt decoder vendor script with javascript content type', async () => {
-      const res = await fetch(`http://localhost:${devPort}/assets/vendor/meshopt_decoder.js`);
+      const res = await fetch(`http://127.0.0.1:${devPort}/assets/vendor/meshopt_decoder.js`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toMatch(/javascript/);
       const text = await res.text();
@@ -141,7 +142,7 @@ describe('dev mode and client-side routing resolution', () => {
     });
 
     it('falls back to index.html for page routes in dev server', async () => {
-      const res = await fetch(`http://localhost:${devPort}/projects.html`);
+      const res = await fetch(`http://127.0.0.1:${devPort}/projects.html`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toContain('text/html');
       const text = await res.text();

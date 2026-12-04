@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
 import { PROFILE } from '../site/content/profile.js';
+import { escapeHtml } from '../site/src/utils/html.js';
 
 export function verifyDistArtifacts({
   distDir = path.join(process.cwd(), 'dist'),
@@ -18,8 +19,31 @@ export function verifyDistArtifacts({
     const pagePath = path.join(distDir, page.outputPath);
     if (!fs.existsSync(pagePath)) {
       errors.push(`Missing page artifact: ${page.outputPath}`);
-    } else if (fs.statSync(pagePath).size === 0) {
+      continue;
+    }
+    if (fs.statSync(pagePath).size === 0) {
       errors.push(`Empty page artifact: ${page.outputPath}`);
+      continue;
+    }
+
+    const html = fs.readFileSync(pagePath, 'utf8');
+    if (!html.toLowerCase().includes('<!doctype html>')) {
+      errors.push(`Missing doctype in ${page.outputPath}`);
+    }
+    if (!html.includes('<meta name="viewport"')) {
+      errors.push(`Missing viewport meta tag in ${page.outputPath}`);
+    }
+    if (!html.includes(escapeHtml(page.title))) {
+      errors.push(`Missing expected title in ${page.outputPath}`);
+    }
+    if (!html.includes("localStorage.getItem('theme')")) {
+      errors.push(`Missing pre-paint theme script in ${page.outputPath}`);
+    }
+    if (!html.includes('id="main-content"') || !html.includes('class="skip-link"')) {
+      errors.push(`Missing accessible main landmark or skip link in ${page.outputPath}`);
+    }
+    if (!html.includes('id="__PORTFOLIO_DATA__"') || !html.includes('id="root"')) {
+      errors.push(`Missing hydration data or root element in ${page.outputPath}`);
     }
   }
 

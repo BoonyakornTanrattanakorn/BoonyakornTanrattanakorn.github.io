@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { validateMetadataRecord, validateAllContent } from '../site/src/content/validate.js';
+import { ALL_PROJECTS, ALL_WEBSITES } from '../site/src/content/index.js';
 
 describe('Metadata validation', () => {
   it('validates a valid project record with empty thumbnail', () => {
@@ -78,7 +79,9 @@ describe('Metadata validation', () => {
     const result = validateAllContent({ rootDir: process.cwd() });
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
-    expect(result.counts.projects).toBe(9);
-    expect(result.counts.websites).toBe(2);
+    expect(result.counts.projects).toBe(ALL_PROJECTS.length);
+    expect(result.counts.websites).toBe(ALL_WEBSITES.length);
+    expect(result.counts.projects).toBeGreaterThan(0);
+    expect(result.counts.websites).toBeGreaterThan(0);
   });
 });

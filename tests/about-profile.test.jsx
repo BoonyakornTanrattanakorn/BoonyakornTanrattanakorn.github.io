@@ -4,6 +4,7 @@ import HomePage from '../site/src/pages/HomePage.jsx';
 import ProfilePage from '../site/src/pages/ProfilePage.jsx';
 import { ThemeProvider } from '../site/src/theme/ThemeContext.jsx';
 import { PROFILE } from '../site/content/profile.js';
+import { ALL_PROJECTS } from '../site/src/content/index.js';
 import { withBase } from '../site/src/utils/paths.js';
 
 describe('About and Profile Pages', () => {
@@ -13,9 +14,10 @@ describe('About and Profile Pages', () => {
       { tag: 'C++', count: 3 },
       { tag: 'Embedded', count: 3 },
     ];
+    const projectCount = ALL_PROJECTS.length;
     const html = renderToString(
       <ThemeProvider>
-        <HomePage skills={mockSkills} projectCount={9} base="/" />
+        <HomePage skills={mockSkills} projectCount={projectCount} base="/" />
       </ThemeProvider>
     );
 
@@ -32,7 +34,7 @@ describe('About and Profile Pages', () => {
     expect(html).toContain('href="/cv.html"');
 
     // Build-time skills
-    expect(html).toContain('Used across <!-- -->9<!-- --> projects');
+    expect(html).toContain(`Used across <!-- -->${projectCount}<!-- --> projects`);
     expect(html).toContain('class="tag">STM32</span>');
     expect(html).toContain('class="tag">C++</span>');
     expect(html).toContain('class="tag">Embedded</span>');

@@ -1,161 +1,161 @@
 # Boonyakorn Tanrattanakorn — Portfolio
 
-Modern, high-performance engineering portfolio built with **React 19** and **Vite**, prerendered to static HTML at build time for optimal performance, instant loading, and SEO. Includes interactive 3D model viewers (`@google/model-viewer`), responsive media embeds, accessible dark/light theme support, and an integrated CV viewer generated via [RenderCV](https://github.com/rendercv/rendercv).
+Engineering portfolio built with **React 19** and **Vite**, statically prerendered to HTML at build time with client-side hydration, interactive 3D model viewers (`@google/model-viewer`), dark/light theme support, and an embedded CV generated via [RenderCV](https://github.com/rendercv/rendercv).
 
-**Live Site:** [boonyakorntanrattanakorn.github.io/portfolio](https://boonyakorntanrattanakorn.github.io/portfolio/)
+**Live Site:** [https://boonyakorntanrattanakorn.github.io/](https://boonyakorntanrattanakorn.github.io/)
 
 ---
 
-## Architecture & Project Structure
-
-The project uses build-time static prerendering (SSG): every page is rendered to complete, accessible HTML with no hydration waterfalls, while React provides dynamic client-side filtering, sorting, theme toggling, and lazy-loaded 3D media viewers.
+## Project Structure
 
 ```
 portfolio/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml          # GitHub Pages build, test, and deploy workflow
 ├── CV/
-│   ├── CV.yaml                 # RenderCV source definition
-│   ├── Boonyakorn_Tanrattanakorn_CV.html   # Committed HTML resume
-│   └── Boonyakorn_Tanrattanakorn_CV.pdf    # Committed PDF resume
-├── resume/                     # Additional tailored resume variants
-├── scripts/
-│   ├── build.js                # Production Vite + SSR prerendering script
-│   ├── preview.js              # Faithful local static HTTP preview server
-│   ├── validate-content.js     # Metadata and schema validation script
-│   └── verify-artifacts.js     # Production artifact verification script
-├── site/
+│   ├── CV.yaml                     # RenderCV source definition
+│   └── README.md                   # Local RenderCV regeneration notes
+├── public/                         # Static files copied verbatim to dist/
 │   ├── assets/
-│   │   ├── avatar.jpg          # Profile avatar photo
-│   │   └── css/styles.css      # Core tokens, layout, and utility CSS
-│   ├── content/                # Single canonical source of truth for portfolio data
-│   │   ├── projects.json       # Ordered project slugs manifest
-│   │   ├── websites.json       # Ordered website IDs manifest
-│   │   ├── projects/           # Case study metadata (meta.json) and JSX narratives (Body.jsx)
-│   │   └── websites/           # External website listings metadata (meta.json)
-│   ├── favicon.svg             # Site icon
-│   ├── projects/               # Project media assets (images, GLB models, videos)
-│   ├── src/                    # React components, pages, context, and selectors
-│   └── websites/               # Website screenshot assets
-└── tests/                      # Automated Vitest test suite (94+ tests)
+│   │   ├── avatar.jpg              # Profile avatar photo
+│   │   └── vendor/
+│   │       └── meshopt_decoder.js  # Meshopt decoder for compressed GLB models
+│   ├── CV/
+│   │   ├── Boonyakorn_Tanrattanakorn_CV.html
+│   │   └── Boonyakorn_Tanrattanakorn_CV.pdf
+│   └── favicon.svg
+├── scripts/
+│   ├── build.js                    # Vite SSR + client build & HTML prerenderer
+│   ├── preview.js                  # Local static HTTP preview server
+│   ├── validate-content.js         # Content metadata and media validator
+│   └── verify-artifacts.js         # Production dist/ artifact verifier
+├── site/
+│   ├── content/
+│   │   ├── profile.js              # Profile info, social links, and CV paths
+│   │   ├── projects/<slug>/        # Self-contained project folder (meta.json, Body.jsx, media)
+│   │   └── websites/<id>/          # Self-contained website folder (meta.json, screenshot)
+│   └── src/
+│       ├── components/             # Shared UI & layout components
+│       ├── content/                # Vite import.meta.glob content loader & validator
+│       ├── features/collections/   # Search, sort, tag filters, card grid
+│       ├── pages/                  # Page components (Home, Profile, Collection, CV, Detail, 404)
+│       ├── theme/                  # Dark/light theme context & toggle
+│       ├── utils/                  # Path, media, date, and HTML utilities
+│       ├── App.jsx                 # Root app & client navigation interceptor
+│       ├── entry-client.jsx        # Client hydration entrypoint
+│       ├── entry-server.jsx        # SSR prerender entrypoint
+│       ├── routes.js               # Canonical route & manifest definitions
+│       └── styles.css              # Design tokens, layout, and component styles
+├── tests/                          # Vitest test suite
+├── eslint.config.js
+├── index.html                      # Vite HTML shell
+├── package.json
+└── vite.config.js
 ```
 
 ---
 
 ## Development Commands
 
-Requires **Node.js >= 20.0.0** and **npm >= 10.0.0**.
+Requires **Node.js >= 20.0.0**.
 
 | Command | Description |
 |---|---|
 | `npm run dev` | Starts Vite local development server with HMR. |
-| `npm run build` | Builds client assets and prerenders all 15 static HTML pages into `dist/` (defaults to base `/portfolio/`). |
-| `npm run preview` | Serves `dist/` locally over HTTP without SPA fallback (matches production GitHub Pages behavior). |
-| `npm test` | Runs the automated Vitest test suite. |
-| `npm run lint` | Runs ESLint across all JavaScript, JSX, and configuration files. |
-| `npm run validate:content` | Validates canonical JSON schemas, required fields, and referenced media existence. |
-| `npm run verify:artifacts` | Inspects `dist/` to verify all required pages, compatibility endpoints, and CV copies are present and uncorrupted. |
-| `npm run check` | Runs linting, tests, and content validation in sequence. |
+| `npm run build` | Builds SSR & client bundles and prerenders all pages into `dist/` (default base `/`). |
+| `npm run preview` | Serves `dist/` locally over HTTP to verify production static behavior. |
+| `npm test` | Runs the Vitest test suite. |
+| `npm run lint` | Runs ESLint across all JavaScript and JSX files. |
+| `npm run validate:content` | Validates project/website `meta.json` schemas, `order` fields, and referenced media. |
+| `npm run verify:artifacts` | Verifies all prerendered HTML pages, CV files, and public assets inside `dist/`. |
+| `npm run check` | Runs `lint`, `test`, and `validate:content` in sequence. |
+| `npm run deploy` | Runs `predeploy` (`check`, `build`, `verify:artifacts`) and publishes `dist/` to `gh-pages`. |
 
----
+### Base Path Override
 
-## URL & Base Path Configuration
+Production builds default to root `/` for `https://boonyakorntanrattanakorn.github.io/`. To build or preview under a subpath:
 
-The build system cleanly supports both subpath deployments (e.g. GitHub Pages at `/portfolio/`) and root deployments (`/`):
-
-- **Default (GitHub Pages):** `npm run build` defaults to `--base /portfolio/`.
-- **Root deployment (custom domain or local preview):**
-  ```bash
-  BASE_PATH=/ npm run build
-  npm run preview -- --base /
-  ```
-- **CLI parameter override:**
-  ```bash
-  node scripts/build.js --base /my-subpath/
-  ```
-
-All asset references, navigation links, and internal routes automatically adapt via the `withBase()` utility.
+```bash
+BASE_PATH=/subpath/ npm run build
+npm run preview -- --base /subpath/
+```
 
 ---
 
 ## Content Management
 
+Projects and websites are discovered automatically at build time via `import.meta.glob` from `site/content/`.
+
 ### Adding a Project
 
-1. **Place media files:** Create `site/projects/<slug>/` and add any diagrams, screenshots, or 3D models (`.glb`).
-2. **Define metadata:** Create `site/content/projects/<slug>/meta.json`:
-   ```json
-   {
-     "title": "Project Title",
-     "role": "Role / Specialization",
-     "date": "2025",
-     "organization": "Company or University",
-     "tags": ["Embedded", "C++", "STM32"],
-     "thumbnail": "thumbnail.jpg",
-     "summary": "Short 1-2 sentence description of the project."
-   }
-   ```
-3. **Write case study narrative:** Create `site/content/projects/<slug>/Body.jsx` exporting the case study content as a React component.
-4. **Register slug:** Add `"<slug>"` to `site/content/projects.json` in the desired display order.
-5. **Verify:** Run `npm run validate:content` and `npm test`.
+1. Create a single self-contained folder `site/content/projects/<slug>/` containing:
+   - Any co-located media files (images, `.glb` models, etc.).
+   - `meta.json` with required metadata and a numeric `order` field controlling display order:
+     ```json
+     {
+       "order": 10,
+       "title": "Project Title",
+       "role": "Role / Specialization",
+       "date": "2026",
+       "organization": "Organization or University",
+       "tags": ["Embedded", "C++", "STM32"],
+       "thumbnail": "thumbnail.jpg",
+       "summary": "Short 1-2 sentence description of the project."
+     }
+     ```
+   - `Body.jsx` exporting the project writeup component (receiving `{ base, slug, media }`, where `media('file.png')` resolves co-located assets).
+2. Run `npm run validate:content` and `npm test` to verify metadata, media paths, and rendering.
 
-### Adding an External Website Listing
+### Adding a Website
 
-1. **Place screenshot:** Create `site/websites/<id>/` and add a screenshot image.
-2. **Define metadata:** Create `site/content/websites/<id>/meta.json`:
-   ```json
-   {
-     "title": "Website Name",
-     "url": "https://example.com",
-     "role": "Full-Stack Developer",
-     "date": "2025",
-     "organization": "Personal Project",
-     "status": "live",
-     "tags": ["React", "TypeScript", "Tailwind CSS"],
-     "thumbnail": "screenshot.png",
-     "summary": "Summary of the web application."
-   }
-   ```
-3. **Register ID:** Add `"<id>"` to `site/content/websites.json`.
-4. **Verify:** Run `npm run validate:content`.
+1. Create a single self-contained folder `site/content/websites/<id>/` containing:
+   - A co-located screenshot image.
+   - `meta.json` with required fields, `order`, `url`, and `status` (`"live"`, `"wip"`, or `"archived"`):
+     ```json
+     {
+       "order": 3,
+       "title": "Website Name",
+       "url": "https://example.com",
+       "role": "Full-Stack Developer",
+       "date": "2026",
+       "organization": "Personal Project",
+       "status": "live",
+       "tags": ["React", "TypeScript"],
+       "thumbnail": "screenshot.png",
+       "summary": "Summary of the web application."
+     }
+     ```
+2. Run `npm run validate:content` to verify the entry.
 
 ---
 
-## CV & Resume Workflow
+## CV Regeneration (RenderCV)
 
-The canonical CV source is defined in [`CV/CV.yaml`](CV/CV.yaml).
+The CV source lives in [`CV/CV.yaml`](CV/CV.yaml) and its rendered outputs are served from `public/CV/` (copied into `dist/CV/` during Vite builds; paths are configured in [`site/content/profile.js`](site/content/profile.js)).
 
-### Regenerating the CV Locally
-
-CV rendering requires Python 3.10+ and RenderCV:
+To regenerate the CV locally (requires Python 3.10+ and RenderCV):
 
 ```bash
-# Set up Python virtual environment
 python -m venv .venv
 source .venv/bin/activate    # On Windows: .venv\Scripts\activate
-
-# Install RenderCV with full font and typeset support
 pip install "rendercv[full]==2.6.*"
-
-# Render HTML and PDF artifacts into CV/
 rendercv render CV/CV.yaml
 ```
 
-The rendered `Boonyakorn_Tanrattanakorn_CV.html` and `Boonyakorn_Tanrattanakorn_CV.pdf` files are committed to `CV/`.
+After rendering, copy the updated HTML and PDF files into `public/CV/`:
+- `public/CV/Boonyakorn_Tanrattanakorn_CV.html`
+- `public/CV/Boonyakorn_Tanrattanakorn_CV.pdf`
 
-> **Note on CI/Deployment:** GitHub Actions does **not** install Python or execute RenderCV during CI. The deployment workflow copies and verifies the committed CV artifacts from `CV/` directly into the published production bundle.
+Commit both `CV/CV.yaml` and the updated files in `public/CV/`. (Intermediate `.typ` and `.md` RenderCV exports in `CV/` are gitignored.)
 
 ---
 
-## Deployment & CI Workflow
+## Deployment (GitHub Pages via `gh-pages`)
 
-Continuous integration and deployment are managed via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
+Deployment runs locally via [`gh-pages`](https://www.npmjs.com/package/gh-pages) without GitHub Actions:
 
-1. **`validate` job:** Runs on all pull requests and pushes to `main`.
-   - Performs clean dependency installation (`npm ci`).
-   - Runs linting (`npm run lint`), unit tests (`npm test`), and schema validation (`npm run validate:content`).
-   - Executes production build (`npm run build`) and verifies all output files and CV artifacts (`npm run verify:artifacts`).
-2. **`deploy` job:** Runs strictly on pushes to `main` (or manual `workflow_dispatch`) after the `validate` job succeeds.
-   - Uploads only the validated static `dist/` directory as a GitHub Pages artifact.
-   - Strictly keeps temporary build artifacts, source code, and node modules outside the published bundle.
+1. **One-time GitHub repository setup:**
+   Open **Settings → Pages → Build and deployment → Source: Deploy from a branch → `gh-pages` / `(root)`** and save.
+2. **Publish updates:**
+   ```bash
+   npm run deploy
+   ```
+   This runs `predeploy` (`npm run check && npm run build && npm run verify:artifacts`) and pushes the contents of `dist/` (including dotfiles and `.nojekyll`) to the `gh-pages` branch, serving the live site at [https://boonyakorntanrattanakorn.github.io/](https://boonyakorntanrattanakorn.github.io/).

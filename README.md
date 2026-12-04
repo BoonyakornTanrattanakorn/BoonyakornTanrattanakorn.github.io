@@ -1,6 +1,6 @@
 # Boonyakorn Tanrattanakorn — Portfolio
 
-Engineering portfolio built with **React 19** and **Vite**, statically prerendered to HTML at build time with client-side hydration, interactive 3D model viewers (`@google/model-viewer`), dark/light theme support, and an embedded CV generated via [RenderCV](https://github.com/rendercv/rendercv).
+Engineering portfolio built with **React 19** and **Vite**, statically prerendered to HTML at build time with client-side hydration, interactive 3D model viewers (`@google/model-viewer`), and dark/light theme support.
 
 **Live Site:** [https://boonyakorntanrattanakorn.github.io/](https://boonyakorntanrattanakorn.github.io/)
 
@@ -10,17 +10,11 @@ Engineering portfolio built with **React 19** and **Vite**, statically prerender
 
 ```
 portfolio/
-├── CV/
-│   ├── CV.yaml                     # RenderCV source definition
-│   └── README.md                   # Local RenderCV regeneration notes
 ├── public/                         # Static files copied verbatim to dist/
 │   ├── assets/
 │   │   ├── avatar.jpg              # Profile avatar photo
 │   │   └── vendor/
 │   │       └── meshopt_decoder.js  # Meshopt decoder for compressed GLB models
-│   ├── CV/
-│   │   ├── Boonyakorn_Tanrattanakorn_CV.html
-│   │   └── Boonyakorn_Tanrattanakorn_CV.pdf
 │   └── favicon.svg
 ├── scripts/
 │   ├── build.js                    # Vite SSR + client build & HTML prerenderer
@@ -29,14 +23,14 @@ portfolio/
 │   └── verify-artifacts.js         # Production dist/ artifact verifier
 ├── site/
 │   ├── content/
-│   │   ├── profile.js              # Profile info, social links, and CV paths
+│   │   ├── profile.js              # Profile info and social links
 │   │   ├── projects/<slug>/        # Self-contained project folder (meta.json, Body.jsx, media)
 │   │   └── websites/<id>/          # Self-contained website folder (meta.json, screenshot)
 │   └── src/
 │       ├── components/             # Shared UI & layout components
 │       ├── content/                # Vite import.meta.glob content loader & validator
 │       ├── features/collections/   # Search, sort, tag filters, card grid
-│       ├── pages/                  # Page components (Home, Profile, Collection, CV, Detail, 404)
+│       ├── pages/                  # Page components (Home, Profile, Collection, Detail, 404)
 │       ├── theme/                  # Dark/light theme context & toggle
 │       ├── utils/                  # Path, media, date, and HTML utilities
 │       ├── App.jsx                 # Root app & client navigation interceptor
@@ -65,7 +59,7 @@ Requires **Node.js >= 20.0.0**.
 | `npm test` | Runs the Vitest test suite. |
 | `npm run lint` | Runs ESLint across all JavaScript and JSX files. |
 | `npm run validate:content` | Validates project/website `meta.json` schemas, `order` fields, and referenced media. |
-| `npm run verify:artifacts` | Verifies all prerendered HTML pages, CV files, and public assets inside `dist/`. |
+| `npm run verify:artifacts` | Verifies all prerendered HTML pages and public assets inside `dist/`. |
 | `npm run check` | Runs `lint`, `test`, and `validate:content` in sequence. |
 | `npm run deploy` | Runs `predeploy` (`check`, `build`, `verify:artifacts`) and publishes `dist/` to `gh-pages`. |
 
@@ -124,27 +118,6 @@ Projects and websites are discovered automatically at build time via `import.met
      }
      ```
 2. Run `npm run validate:content` to verify the entry.
-
----
-
-## CV Regeneration (RenderCV)
-
-The CV source lives in [`CV/CV.yaml`](CV/CV.yaml) and its rendered outputs are served from `public/CV/` (copied into `dist/CV/` during Vite builds; paths are configured in [`site/content/profile.js`](site/content/profile.js)).
-
-To regenerate the CV locally (requires Python 3.10+ and RenderCV):
-
-```bash
-python -m venv .venv
-source .venv/bin/activate    # On Windows: .venv\Scripts\activate
-pip install "rendercv[full]==2.6.*"
-rendercv render CV/CV.yaml
-```
-
-After rendering, copy the updated HTML and PDF files into `public/CV/`:
-- `public/CV/Boonyakorn_Tanrattanakorn_CV.html`
-- `public/CV/Boonyakorn_Tanrattanakorn_CV.pdf`
-
-Commit both `CV/CV.yaml` and the updated files in `public/CV/`. (Intermediate `.typ` and `.md` RenderCV exports in `CV/` are gitignored.)
 
 ---
 

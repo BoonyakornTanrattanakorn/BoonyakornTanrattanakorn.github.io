@@ -14,10 +14,6 @@ export const PROFILE = {
     github: 'https://github.com/BoonyakornTanrattanakorn',
     linkedin: 'https://www.linkedin.com/in/boonyakorn-tanrattanakorn/',
   },
-  cv: {
-    html: 'CV/Boonyakorn_Tanrattanakorn_CV.html',
-    pdf: 'CV/Boonyakorn_Tanrattanakorn_CV.pdf',
-  },
   avatar: {
     src: 'assets/avatar.jpg',
     alt: 'Boonyakorn Tanrattanakorn',

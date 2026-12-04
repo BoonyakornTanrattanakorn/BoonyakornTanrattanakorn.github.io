@@ -7,14 +7,6 @@ const NAV_ITEMS = [
   { id: 'profile', path: 'profile.html', label: 'Profile', icon: '👤' },
   { id: 'projects', path: 'projects.html', label: 'Portfolio', icon: '💼' },
   { id: 'websites', path: 'websites.html', label: 'Websites', icon: '🌐' },
-  { id: 'cv', path: 'cv.html', label: 'CV', icon: '📄' },
-  {
-    id: 'cv-pdf',
-    path: PROFILE.cv.pdf,
-    label: 'CV (PDF)',
-    icon: '📋',
-    external: true,
-  },
 ];
 
 export default function Sidebar({ currentNav = 'home', base = '/' }) {
@@ -101,15 +93,6 @@ export default function Sidebar({ currentNav = 'home', base = '/' }) {
 
       <div className="sidebar-footer">
         Built with React &amp; Vite
-        <br />
-        CV via{' '}
-        <a
-          href="https://github.com/rendercv/rendercv"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          RenderCV
-        </a>
       </div>
     </aside>
   );

@@ -43,7 +43,6 @@ export default [
       'dist/**',
       'dist-ssr/**',
       'public/**',
-      'CV/**',
       'resume/**',
       'node_modules/**',
       '*.html',

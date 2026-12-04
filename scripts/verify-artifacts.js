@@ -45,16 +45,15 @@ export function verifyDistArtifacts({
     if (!html.includes('id="__PORTFOLIO_DATA__"') || !html.includes('id="root"')) {
       errors.push(`Missing hydration data or root element in ${page.outputPath}`);
     }
+    if (html.includes('Boonyakorn_Tanrattanakorn_CV')) {
+      errors.push(`Forbidden CV reference found in ${page.outputPath}`);
+    }
   }
 
-  // 2. Check CV artifacts
-  const cvHtml = path.join(distDir, PROFILE.cv.html);
-  const cvPdf = path.join(distDir, PROFILE.cv.pdf);
-  if (!fs.existsSync(cvHtml) || fs.statSync(cvHtml).size === 0) {
-    errors.push(`Missing or empty CV HTML in dist/${PROFILE.cv.html}`);
-  }
-  if (!fs.existsSync(cvPdf) || fs.statSync(cvPdf).size === 0) {
-    errors.push(`Missing or empty CV PDF in dist/${PROFILE.cv.pdf}`);
+  // 2. Ensure dist/CV does not exist
+  const distCvDir = path.join(distDir, 'CV');
+  if (fs.existsSync(distCvDir)) {
+    errors.push('Forbidden directory dist/CV exists');
   }
 
   // 3. Check public assets
@@ -85,6 +84,11 @@ export function verifyDistArtifacts({
       } else {
         if (item.endsWith('.jsx') || item.includes('.test.') || item === 'package.json') {
           errors.push(`Forbidden source file leaked into dist: ${fullPath}`);
+        } else if (item.endsWith('.html')) {
+          const content = fs.readFileSync(fullPath, 'utf8');
+          if (content.includes('Boonyakorn_Tanrattanakorn_CV')) {
+            errors.push(`Forbidden CV reference found in ${fullPath}`);
+          }
         }
       }
     }

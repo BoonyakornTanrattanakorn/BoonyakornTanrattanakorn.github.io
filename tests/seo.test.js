@@ -9,7 +9,6 @@ describe('seo helpers', () => {
     expect(pageUrl('projects/cursr-iv/index.html')).toBe(
       'https://boonyakorntanrattanakorn.github.io/projects/cursr-iv/'
     );
-    expect(pageUrl('cv.html')).toBe('https://boonyakorntanrattanakorn.github.io/cv.html');
   });
 
   it('emits a Person JSON-LD graph linked to social profiles', () => {
@@ -21,10 +20,9 @@ describe('seo helpers', () => {
   });
 
   it('lists indexable pages in the sitemap and skips noindex ones', () => {
-    const xml = buildSitemap(getAllPages(), '/', [PROFILE.cv.pdf]);
+    const xml = buildSitemap(getAllPages(), '/');
     expect(xml).toContain('<loc>https://boonyakorntanrattanakorn.github.io/</loc>');
     expect(xml).toContain('/projects/cursr-iv/</loc>');
-    expect(xml).toContain(PROFILE.cv.pdf);
     expect(xml).not.toContain('404.html');
   });
 

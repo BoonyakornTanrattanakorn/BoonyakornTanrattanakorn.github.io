@@ -19,9 +19,6 @@ export default function HomePage({ skills = [], projectCount = 0, base = '/' }) 
             <a className="btn btn-primary" href={withBase('projects.html', base)}>
               View Portfolio →
             </a>
-            <a className="btn btn-secondary" href={withBase('cv.html', base)}>
-              Read CV
-            </a>
           </div>
         </div>
       </section>

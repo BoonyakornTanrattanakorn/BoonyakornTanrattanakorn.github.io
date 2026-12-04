@@ -1,7 +1,6 @@
 import HomePage from './pages/HomePage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import CollectionPage from './pages/CollectionPage.jsx';
-import CvPage from './pages/CvPage.jsx';
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import {
@@ -20,7 +19,7 @@ export const MAIN_ROUTES = [
     outputPath: 'index.html',
     title: 'Boonyakorn Tanrattanakorn — Computer Engineering Portfolio',
     description:
-      'Boonyakorn Tanrattanakorn — Computer Engineering student at Chulalongkorn University. Embedded systems, FPGA, and full-stack projects, plus CV.',
+      'Boonyakorn Tanrattanakorn — Computer Engineering student at Chulalongkorn University. Embedded systems, FPGA, and full-stack projects.',
     componentKey: 'home',
     component: HomePage,
     getProps: () => ({ skills: ALL_SKILLS, projectCount: ALL_PROJECTS.length }),
@@ -76,18 +75,6 @@ export const MAIN_ROUTES = [
       mediaBase: 'websites/',
       items: ALL_WEBSITES,
     }),
-  },
-  {
-    id: 'cv',
-    path: '/cv.html',
-    aliases: ['/cv'],
-    outputPath: 'cv.html',
-    title: 'CV — Boonyakorn Tanrattanakorn',
-    description:
-      'Curriculum vitae of Boonyakorn Tanrattanakorn, Computer Engineering student at Chulalongkorn University.',
-    componentKey: 'cv',
-    component: CvPage,
-    getProps: () => ({}),
   },
   {
     id: '404',

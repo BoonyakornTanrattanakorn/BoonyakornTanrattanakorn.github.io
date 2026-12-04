@@ -148,22 +148,14 @@ async function runBuild() {
     fs.writeFileSync(destPath, finalHtml, 'utf8');
   }
 
-  // 6. Search-engine files: sitemap.xml, robots.txt, and a real <title> for the RenderCV HTML
+  // 6. Search-engine files: sitemap.xml and robots.txt
   console.log('6. Writing sitemap.xml and robots.txt...');
   fs.writeFileSync(
     path.join(distDir, 'sitemap.xml'),
-    buildSitemap(allPages, base, [PROFILE.cv.html, PROFILE.cv.pdf]),
+    buildSitemap(allPages, base),
     'utf8'
   );
   fs.writeFileSync(path.join(distDir, 'robots.txt'), buildRobots(base), 'utf8');
-  const cvHtmlPath = path.join(distDir, PROFILE.cv.html);
-  if (fs.existsSync(cvHtmlPath)) {
-    const cvHtml = fs.readFileSync(cvHtmlPath, 'utf8');
-    const cvTitle = `<title>${escapeHtml(PROFILE.name)} — CV</title>
-    <meta name="description" content="Curriculum vitae of ${escapeHtml(PROFILE.name)}, ${escapeHtml(PROFILE.department)} student at ${escapeHtml(PROFILE.institution)}." />
-    <link rel="canonical" href="${pageUrl(PROFILE.cv.html, base)}" />`;
-    fs.writeFileSync(cvHtmlPath, cvHtml.replace(/<title>\s*<\/title>/, cvTitle), 'utf8');
-  }
 
   // 7. Clean up SSR bundle directory
   console.log('7. Cleaning up temporary SSR bundle...');

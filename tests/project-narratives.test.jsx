@@ -37,13 +37,13 @@ describe('Project Case Studies and Narratives', () => {
             role={meta.role}
             tags={meta.tags}
             thumbnail={meta.thumbnail}
-            base="/portfolio/"
+            base="/"
           />
         </ThemeProvider>
       );
 
       // Back link
-      expect(html).toContain('href="/portfolio/projects.html"');
+      expect(html).toContain('href="/projects.html"');
       expect(html).toContain('← Back to Portfolio');
 
       // Title & Meta
@@ -58,7 +58,7 @@ describe('Project Case Studies and Narratives', () => {
 
       // Thumbnail check
       if (meta.thumbnail) {
-        expect(html).toContain(`src="/portfolio/projects/${slug}/${meta.thumbnail}"`);
+        expect(html).toContain(`src="/projects/${slug}/${meta.thumbnail}"`);
       } else {
         expect(html).toContain(THUMBNAIL_PLACEHOLDER);
       }
@@ -75,10 +75,10 @@ describe('Project Case Studies and Narratives', () => {
       );
       const html = renderToString(
         <ThemeProvider>
-          <ProjectDetailPage slug="xsrt-rocket-test-bench" {...meta} base="/portfolio/" />
+          <ProjectDetailPage slug="xsrt-rocket-test-bench" {...meta} base="/" />
         </ThemeProvider>
       );
-      expect(html).toContain('href="/portfolio/projects/ematch-ignition-module/index.html"');
+      expect(html).toContain('href="/projects/ematch-ignition-module/index.html"');
       expect(html).toContain('Dual-Channel E-Match Ignition Module');
       expect(html).toContain('Servo-Actuated Ball Valves (SABV)');
     });
@@ -89,14 +89,14 @@ describe('Project Case Studies and Narratives', () => {
       );
       const html = renderToString(
         <ThemeProvider>
-          <ProjectDetailPage slug="ematch-ignition-module" {...meta} base="/portfolio/" />
+          <ProjectDetailPage slug="ematch-ignition-module" {...meta} base="/" />
         </ThemeProvider>
       );
-      expect(html).toContain('href="/portfolio/projects/xsrt-rocket-test-bench/index.html"');
-      expect(html).toContain('src="/portfolio/projects/ematch-ignition-module/ignition_module.glb"');
-      expect(html).toContain('src="/portfolio/projects/ematch-ignition-module/weirdly_hot_mosfet.jpg"');
-      expect(html).toContain('src="/portfolio/projects/ematch-ignition-module/oscilloscope_test.jpg"');
-      expect(html).toContain('src="/portfolio/projects/ematch-ignition-module/dummy_load_test.jpg"');
+      expect(html).toContain('href="/projects/xsrt-rocket-test-bench/index.html"');
+      expect(html).toContain('src="/projects/ematch-ignition-module/ignition_module.glb"');
+      expect(html).toContain('src="/projects/ematch-ignition-module/weirdly_hot_mosfet.jpg"');
+      expect(html).toContain('src="/projects/ematch-ignition-module/oscilloscope_test.jpg"');
+      expect(html).toContain('src="/projects/ematch-ignition-module/dummy_load_test.jpg"');
       expect(html).toContain('Capacitive Discharge Reservoir');
     });
 
@@ -106,13 +106,13 @@ describe('Project Case Studies and Narratives', () => {
       );
       const html = renderToString(
         <ThemeProvider>
-          <ProjectDetailPage slug="engineering-internship" {...meta} base="/portfolio/" />
+          <ProjectDetailPage slug="engineering-internship" {...meta} base="/" />
         </ThemeProvider>
       );
       expect(html).toContain('Attakawin Paetep');
-      expect(html).toContain('src="/portfolio/projects/engineering-internship/debugging.jpg"');
-      expect(html).toContain('src="/portfolio/projects/engineering-internship/CAD.png"');
-      expect(html).toContain('src="/portfolio/projects/engineering-internship/electrolysis.jpg"');
+      expect(html).toContain('src="/projects/engineering-internship/debugging.jpg"');
+      expect(html).toContain('src="/projects/engineering-internship/CAD.png"');
+      expect(html).toContain('src="/projects/engineering-internship/electrolysis.jpg"');
       expect(html).toContain('The Report Repository');
       expect(html).toContain('\\thaiurl');
     });
@@ -123,7 +123,7 @@ describe('Project Case Studies and Narratives', () => {
       );
       const html = renderToString(
         <ThemeProvider>
-          <ProjectDetailPage slug="fpga-video-player" {...meta} base="/portfolio/" />
+          <ProjectDetailPage slug="fpga-video-player" {...meta} base="/" />
         </ThemeProvider>
       );
       expect(html).toContain('src="https://www.youtube.com/embed/p0MyfT0LiCs"');
@@ -138,10 +138,10 @@ describe('Project Case Studies and Narratives', () => {
       );
       const html = renderToString(
         <ThemeProvider>
-          <ProjectDetailPage slug="weather-station" {...meta} base="/portfolio/" />
+          <ProjectDetailPage slug="weather-station" {...meta} base="/" />
         </ThemeProvider>
       );
-      expect(html).toContain('src="/portfolio/projects/weather-station/rain-gauge.jpg"');
+      expect(html).toContain('src="/projects/weather-station/rain-gauge.jpg"');
       expect(html).toContain('class="arch-box"');
       expect(html).toContain('ESP32-S3');
     });
@@ -152,11 +152,11 @@ describe('Project Case Studies and Narratives', () => {
       );
       const html = renderToString(
         <ThemeProvider>
-          <ProjectDetailPage slug="sph-simulator" {...meta} base="/portfolio/" />
+          <ProjectDetailPage slug="sph-simulator" {...meta} base="/" />
         </ThemeProvider>
       );
-      expect(html).toContain('src="/portfolio/projects/sph-simulator/sph-poster.png"');
-      expect(html).toContain('src="/portfolio/projects/sph-simulator/sph.gif"');
+      expect(html).toContain('src="/projects/sph-simulator/sph-poster.png"');
+      expect(html).toContain('src="/projects/sph-simulator/sph.gif"');
       expect(html).toContain('Density pass');
       expect(html).toContain('Force pass');
       expect(html).toContain('Integration pass');
@@ -169,11 +169,11 @@ describe('Project Case Studies and Narratives', () => {
       );
       const html = renderToString(
         <ThemeProvider>
-          <ProjectDetailPage slug="thamroi" {...meta} base="/portfolio/" />
+          <ProjectDetailPage slug="thamroi" {...meta} base="/" />
         </ThemeProvider>
       );
-      expect(html).toContain('src="/portfolio/projects/thamroi/admin-dashboard.gif"');
-      expect(html).toContain('src="/portfolio/projects/thamroi/postmanapi.png"');
+      expect(html).toContain('src="/projects/thamroi/admin-dashboard.gif"');
+      expect(html).toContain('src="/projects/thamroi/postmanapi.png"');
       expect(html).toContain('Technical Skills Demonstrated');
       expect(html).toContain('Agile / Scrum');
     });
@@ -184,10 +184,10 @@ describe('Project Case Studies and Narratives', () => {
       );
       const html = renderToString(
         <ThemeProvider>
-          <ProjectDetailPage slug="automated-measuring-equipment" {...meta} base="/portfolio/" />
+          <ProjectDetailPage slug="automated-measuring-equipment" {...meta} base="/" />
         </ThemeProvider>
       );
-      expect(html).toContain('src="/portfolio/projects/automated-measuring-equipment/ame.glb"');
+      expect(html).toContain('src="/projects/automated-measuring-equipment/ame.glb"');
       expect(html).toContain('BMI160');
       expect(html).toContain('BMP280');
       expect(html).toContain('INA226');
@@ -199,10 +199,10 @@ describe('Project Case Studies and Narratives', () => {
       );
       const html = renderToString(
         <ThemeProvider>
-          <ProjectDetailPage slug="cursr-iv" {...meta} base="/portfolio/" />
+          <ProjectDetailPage slug="cursr-iv" {...meta} base="/" />
         </ThemeProvider>
       );
-      expect(html).toContain('src="/portfolio/projects/cursr-iv/FC.glb"');
+      expect(html).toContain('src="/projects/cursr-iv/FC.glb"');
       expect(html).toContain('STM32F4 microcontroller');
       expect(html).toContain('https://today.line.me/th/v3/article/yz9yZz1');
     });

@@ -1,6 +1,7 @@
 import { hydrateRoot, createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import { resolveRouteFromPath } from './content/data.js';
+import { normalizeBasePath } from './utils/paths.js';
 import '../assets/css/styles.css';
 
 function getInitialData() {
@@ -18,7 +19,7 @@ function getInitialData() {
 
   // Fallback for dev mode and dynamic client routing when pre-rendered data is absent
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
-  const base = pathname.startsWith('/portfolio/') ? '/portfolio/' : '/';
+  const base = normalizeBasePath(import.meta.env.BASE_URL || '/');
   const resolved = resolveRouteFromPath(pathname, base);
   return {
     componentKey: resolved.componentKey,

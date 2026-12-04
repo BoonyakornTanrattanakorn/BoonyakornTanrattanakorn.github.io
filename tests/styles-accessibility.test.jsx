@@ -24,7 +24,7 @@ describe('styles, accessibility, and media performance', () => {
   it('renders skip link and accessible main landmark in AppLayout', () => {
     const html = renderToString(
       <ThemeProvider>
-        <AppLayout currentNav="about" base="/portfolio/">
+        <AppLayout currentNav="about" base="/">
           <p>Hello world</p>
         </AppLayout>
       </ThemeProvider>
@@ -41,7 +41,7 @@ describe('styles, accessibility, and media performance', () => {
         <ProjectLayout
           title="Test Project"
           date="2025"
-          base="/portfolio/"
+          base="/"
         >
           <p>Detail content</p>
         </ProjectLayout>
@@ -63,8 +63,8 @@ describe('styles, accessibility, and media performance', () => {
     const html = renderToString(
       <Card
         item={item}
-        href="/portfolio/projects/test-project/"
-        base="/portfolio/"
+        href="/projects/test-project/"
+        base="/"
         mediaBase="projects/"
       />
     );

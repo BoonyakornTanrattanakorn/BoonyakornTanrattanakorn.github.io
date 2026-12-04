@@ -24,8 +24,7 @@ function devStaticAssetsPlugin() {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const rawUrl = req.url ? req.url.split('?')[0] : '';
-        const urlPath = decodeURIComponent(rawUrl);
-        const cleanPath = urlPath.replace(/^\/portfolio\//, '/');
+        const cleanPath = decodeURIComponent(rawUrl);
 
         // Favicon
         if (cleanPath === '/favicon.svg') {

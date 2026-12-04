@@ -50,16 +50,16 @@ describe('Collection Components', () => {
       const html = renderToString(
         <Card
           item={SAMPLE_PROJECT}
-          href="/portfolio/projects/cursr-iv/index.html"
+          href="/projects/cursr-iv/index.html"
           isExternal={false}
-          base="/portfolio/"
+          base="/"
           mediaBase="projects/"
         />
       );
 
-      expect(html).toContain('href="/portfolio/projects/cursr-iv/index.html"');
+      expect(html).toContain('href="/projects/cursr-iv/index.html"');
       expect(html).toContain('Project CURSR-IV — Avionics');
-      expect(html).toContain('src="/portfolio/projects/cursr-iv/cursr.png"');
+      expect(html).toContain('src="/projects/cursr-iv/cursr.png"');
       expect(html).toContain('class="card-meta"');
       expect(html).toContain('2024 \u00a0·\u00a0 Chulalongkorn University \u00a0·\u00a0 PCB Designer &amp; Firmware Developer');
       expect(html).toContain('class="tag">STM32</span>');
@@ -77,7 +77,7 @@ describe('Collection Components', () => {
           item={SAMPLE_WEBSITE_LIVE}
           href={SAMPLE_WEBSITE_LIVE.url}
           isExternal={true}
-          base="/portfolio/"
+          base="/"
           mediaBase="websites/"
         />
       );
@@ -97,7 +97,7 @@ describe('Collection Components', () => {
           item={SAMPLE_WEBSITE_ARCHIVED}
           href={SAMPLE_WEBSITE_ARCHIVED.url}
           isExternal={true}
-          base="/portfolio/"
+          base="/"
           mediaBase="websites/"
         />
       );
@@ -112,9 +112,9 @@ describe('Collection Components', () => {
       const html = renderToString(
         <Card
           item={projectWithoutThumb}
-          href="/portfolio/projects/cursr-iv/index.html"
+          href="/projects/cursr-iv/index.html"
           isExternal={false}
-          base="/portfolio/"
+          base="/"
         />
       );
 
@@ -262,7 +262,7 @@ describe('Collection Components', () => {
         <ThemeProvider>
           <ProjectsPage
             projects={[SAMPLE_PROJECT]}
-            base="/portfolio/"
+            base="/"
           />
         </ThemeProvider>
       );
@@ -270,7 +270,7 @@ describe('Collection Components', () => {
       expect(html).toContain('Portfolio</h1>');
       expect(html).toContain('Selected projects and highlights.');
       expect(html).toContain('Project CURSR-IV — Avionics');
-      expect(html).toContain('href="/portfolio/projects/cursr-iv/index.html"');
+      expect(html).toContain('href="/projects/cursr-iv/index.html"');
     });
 
     it('renders WebsitesPage with prerendered websites and external links', () => {
@@ -278,7 +278,7 @@ describe('Collection Components', () => {
         <ThemeProvider>
           <WebsitesPage
             websites={[SAMPLE_WEBSITE_LIVE, SAMPLE_WEBSITE_ARCHIVED]}
-            base="/portfolio/"
+            base="/"
           />
         </ThemeProvider>
       );

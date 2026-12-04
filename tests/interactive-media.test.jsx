@@ -15,7 +15,7 @@ describe('Interactive Media Components', () => {
     it('renders model-viewer custom element with attributes and loading poster', () => {
       const html = renderToString(
         <ModelViewer
-          src="/portfolio/projects/cursr-iv/FC.glb"
+          src="/projects/cursr-iv/FC.glb"
           alt="Flight computer 3D PCB"
           cameraControls={true}
           autoRotate={true}
@@ -23,11 +23,11 @@ describe('Interactive Media Components', () => {
           minCameraOrbit="auto auto 10%"
           maxCameraOrbit="auto auto 300%"
           shadowIntensity={1}
-          base="/portfolio/"
+          base="/"
         />
       );
 
-      expect(html).toContain('src="/portfolio/projects/cursr-iv/FC.glb"');
+      expect(html).toContain('src="/projects/cursr-iv/FC.glb"');
       expect(html).toContain('alt="Flight computer 3D PCB"');
       expect(html).toContain('camera-controls=""');
       expect(html).toContain('auto-rotate=""');
@@ -56,9 +56,9 @@ describe('Interactive Media Components', () => {
           },
         };
         globalThis.self = globalThis.window;
-        await initModelViewer('/portfolio/');
-        expect(globalThis.self.ModelViewerElement.meshoptDecoderLocation).toBe('/portfolio/assets/vendor/meshopt_decoder.js');
-        expect(mockModelViewerClass.meshoptDecoderLocation).toBe('/portfolio/assets/vendor/meshopt_decoder.js');
+        await initModelViewer('/sub/');
+        expect(globalThis.self.ModelViewerElement.meshoptDecoderLocation).toBe('/sub/assets/vendor/meshopt_decoder.js');
+        expect(mockModelViewerClass.meshoptDecoderLocation).toBe('/sub/assets/vendor/meshopt_decoder.js');
       } finally {
         globalThis.window = originalWindow;
         globalThis.self = originalSelf;
@@ -91,20 +91,20 @@ describe('Interactive Media Components', () => {
 
   describe('Integration with Project Case Studies', () => {
     it('cursr-iv uses ModelViewer with FC.glb', () => {
-      const html = renderToString(<CursrIvBody base="/portfolio/" />);
-      expect(html).toContain('src="/portfolio/projects/cursr-iv/FC.glb"');
+      const html = renderToString(<CursrIvBody base="/" />);
+      expect(html).toContain('src="/projects/cursr-iv/FC.glb"');
       expect(html).toContain('alt="CURSR-IV flight computer PCB"');
     });
 
     it('automated-measuring-equipment uses ModelViewer with ame.glb', () => {
-      const html = renderToString(<AutomatedMeasuringEquipmentBody base="/portfolio/" />);
-      expect(html).toContain('src="/portfolio/projects/automated-measuring-equipment/ame.glb"');
+      const html = renderToString(<AutomatedMeasuringEquipmentBody base="/" />);
+      expect(html).toContain('src="/projects/automated-measuring-equipment/ame.glb"');
       expect(html).toContain('alt="AMIv2 instrumentation PCB"');
     });
 
     it('ematch-ignition-module uses ModelViewer with ignition_module.glb', () => {
-      const html = renderToString(<EmatchIgnitionModuleBody base="/portfolio/" />);
-      expect(html).toContain('src="/portfolio/projects/ematch-ignition-module/ignition_module.glb"');
+      const html = renderToString(<EmatchIgnitionModuleBody base="/" />);
+      expect(html).toContain('src="/projects/ematch-ignition-module/ignition_module.glb"');
       expect(html).toContain('alt="3D interactive model of the XSRT E-Match Ignition Module PCB"');
     });
 

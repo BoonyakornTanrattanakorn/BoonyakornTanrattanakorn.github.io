@@ -14,12 +14,12 @@ describe('About and Profile Pages', () => {
     ];
     const html = renderToString(
       <ThemeProvider>
-        <HomePage skills={mockSkills} projectCount={9} base="/portfolio/" />
+        <HomePage skills={mockSkills} projectCount={9} base="/" />
       </ThemeProvider>
     );
 
     // Avatar
-    expect(html).toContain('src="/portfolio/assets/avatar.jpg"');
+    expect(html).toContain('src="/assets/avatar.jpg"');
     expect(html).toContain(`alt="${PROFILE.name}"`);
 
     // Hero title and lead
@@ -27,8 +27,8 @@ describe('About and Profile Pages', () => {
     expect(html).toContain('Embedded Systems &amp; FPGA · Full-Stack');
 
     // Call to action buttons
-    expect(html).toContain('href="/portfolio/projects.html"');
-    expect(html).toContain('href="/portfolio/cv.html"');
+    expect(html).toContain('href="/projects.html"');
+    expect(html).toContain('href="/cv.html"');
 
     // Build-time skills
     expect(html).toContain('Used across <!-- -->9<!-- --> projects');
@@ -45,12 +45,12 @@ describe('About and Profile Pages', () => {
   it('renders ProfilePage with biography, highlights, and CV download link', () => {
     const html = renderToString(
       <ThemeProvider>
-        <ProfilePage base="/portfolio/" />
+        <ProfilePage base="/" />
       </ThemeProvider>
     );
 
     // Avatar and header
-    expect(html).toContain('src="/portfolio/assets/avatar.jpg"');
+    expect(html).toContain('src="/assets/avatar.jpg"');
     expect(html).toContain(PROFILE.subtitle);
 
     // Bio
@@ -61,7 +61,7 @@ describe('About and Profile Pages', () => {
     expect(html).toContain(PROFILE.location);
 
     // PDF link
-    expect(html).toContain('href="/portfolio/CV/Boonyakorn_Tanrattanakorn_CV.pdf"');
+    expect(html).toContain('href="/CV/Boonyakorn_Tanrattanakorn_CV.pdf"');
 
     // Highlights
     for (const h of PROFILE.highlights) {

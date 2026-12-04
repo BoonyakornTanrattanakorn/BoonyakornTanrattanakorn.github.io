@@ -2,15 +2,15 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createPreviewServer } from '../scripts/preview.js';
 
 describe('static preview server and URL compatibility', () => {
-  let serverPortfolio;
+  let serverSub;
   let serverRoot;
-  const portPortfolio = 4180;
+  const portSub = 4180;
   const portRoot = 4181;
 
   beforeAll(async () => {
     await new Promise((resolve) => {
-      serverPortfolio = createPreviewServer({ base: '/portfolio/', port: portPortfolio });
-      serverPortfolio.listen(portPortfolio, resolve);
+      serverSub = createPreviewServer({ base: '/sub/', port: portSub });
+      serverSub.listen(portSub, resolve);
     });
     await new Promise((resolve) => {
       serverRoot = createPreviewServer({ base: '/', port: portRoot });
@@ -19,13 +19,13 @@ describe('static preview server and URL compatibility', () => {
   });
 
   afterAll(async () => {
-    await new Promise((resolve) => serverPortfolio.close(resolve));
+    await new Promise((resolve) => serverSub.close(resolve));
     await new Promise((resolve) => serverRoot.close(resolve));
   });
 
-  describe('Base /portfolio/', () => {
-    it('serves homepage at /portfolio/ with initial rendered HTML', async () => {
-      const res = await fetch(`http://localhost:${portPortfolio}/portfolio/`);
+  describe('Base /sub/', () => {
+    it('serves homepage at /sub/ with initial rendered HTML', async () => {
+      const res = await fetch(`http://localhost:${portSub}/sub/`);
       expect(res.status).toBe(200);
       const text = await res.text();
       expect(text).toContain('Boonyakorn Tanrattanakorn');
@@ -33,29 +33,29 @@ describe('static preview server and URL compatibility', () => {
       expect(text).toContain('data-component="home"');
     });
 
-    it('serves homepage at /portfolio/index.html with matching content', async () => {
-      const res = await fetch(`http://localhost:${portPortfolio}/portfolio/index.html`);
+    it('serves homepage at /sub/index.html with matching content', async () => {
+      const res = await fetch(`http://localhost:${portSub}/sub/index.html`);
       expect(res.status).toBe(200);
       const text = await res.text();
       expect(text).toContain('Boonyakorn Tanrattanakorn');
     });
 
-    it('redirects / to /portfolio/', async () => {
-      const res = await fetch(`http://localhost:${portPortfolio}/`, { redirect: 'manual' });
+    it('redirects / to /sub/', async () => {
+      const res = await fetch(`http://localhost:${portSub}/`, { redirect: 'manual' });
       expect(res.status).toBe(302);
-      expect(res.headers.get('location')).toBe('/portfolio/');
+      expect(res.headers.get('location')).toBe('/sub/');
     });
 
-    it('serves main pages like /portfolio/profile.html', async () => {
-      const res = await fetch(`http://localhost:${portPortfolio}/portfolio/profile.html`);
+    it('serves main pages like /sub/profile.html', async () => {
+      const res = await fetch(`http://localhost:${portSub}/sub/profile.html`);
       expect(res.status).toBe(200);
       const text = await res.text();
       expect(text).toContain('Profile — Boonyakorn Tanrattanakorn');
     });
 
     it('serves nested project directory and explicit index.html identically', async () => {
-      const dirRes = await fetch(`http://localhost:${portPortfolio}/portfolio/projects/cursr-iv/`);
-      const fileRes = await fetch(`http://localhost:${portPortfolio}/portfolio/projects/cursr-iv/index.html`);
+      const dirRes = await fetch(`http://localhost:${portSub}/sub/projects/cursr-iv/`);
+      const fileRes = await fetch(`http://localhost:${portSub}/sub/projects/cursr-iv/index.html`);
       expect(dirRes.status).toBe(200);
       expect(fileRes.status).toBe(200);
       const dirText = await dirRes.text();
@@ -65,32 +65,32 @@ describe('static preview server and URL compatibility', () => {
     });
 
     it('redirects directory path without trailing slash to trailing slash', async () => {
-      const res = await fetch(`http://localhost:${portPortfolio}/portfolio/projects/cursr-iv`, {
+      const res = await fetch(`http://localhost:${portSub}/sub/projects/cursr-iv`, {
         redirect: 'manual',
       });
       expect(res.status).toBe(302);
-      expect(res.headers.get('location')).toBe('/portfolio/projects/cursr-iv/');
+      expect(res.headers.get('location')).toBe('/sub/projects/cursr-iv/');
     });
 
     it('returns 404 for unknown path under base with static 404 page', async () => {
-      const res = await fetch(`http://localhost:${portPortfolio}/portfolio/non-existent-page.html`);
+      const res = await fetch(`http://localhost:${portSub}/sub/non-existent-page.html`);
       expect(res.status).toBe(404);
       const text = await res.text();
       expect(text).toContain('404 — Page Not Found');
     });
 
     it('returns 404 for paths outside base', async () => {
-      const res = await fetch(`http://localhost:${portPortfolio}/random-outside-path`);
+      const res = await fetch(`http://localhost:${portSub}/random-outside-path`);
       expect(res.status).toBe(404);
     });
 
     it('serves CV HTML and PDF documents', async () => {
       const htmlRes = await fetch(
-        `http://localhost:${portPortfolio}/portfolio/CV/Boonyakorn_Tanrattanakorn_CV.html`
+        `http://localhost:${portSub}/sub/CV/Boonyakorn_Tanrattanakorn_CV.html`
       );
       expect(htmlRes.status).toBe(200);
       const pdfRes = await fetch(
-        `http://localhost:${portPortfolio}/portfolio/CV/Boonyakorn_Tanrattanakorn_CV.pdf`
+        `http://localhost:${portSub}/sub/CV/Boonyakorn_Tanrattanakorn_CV.pdf`
       );
       expect(pdfRes.status).toBe(200);
       expect(pdfRes.headers.get('content-type')).toBe('application/pdf');

@@ -18,7 +18,7 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
 };
 
-export function createPreviewServer({ base = '/portfolio/', port = 4173, distDir } = {}) {
+export function createPreviewServer({ base = '/', port = 4173, distDir } = {}) {
   const normalizedBase = normalizeBasePath(base);
   const rootDist = distDir || path.join(process.cwd(), 'dist');
 
@@ -26,7 +26,7 @@ export function createPreviewServer({ base = '/portfolio/', port = 4173, distDir
     const parsedUrl = new URL(req.url, `http://localhost:${port}`);
     let pathname = decodeURIComponent(parsedUrl.pathname);
 
-    // If served beneath a subpath like /portfolio/
+    // If served beneath a subpath like /sub/
     if (normalizedBase !== '/') {
       if (pathname === '/' || pathname === normalizedBase.slice(0, -1)) {
         res.writeHead(302, { Location: normalizedBase });
@@ -99,7 +99,7 @@ function serve404(res, rootDist) {
 // If run directly from CLI
 if (process.argv[1] && process.argv[1].endsWith('preview.js')) {
   const args = process.argv.slice(2);
-  let base = process.env.BASE_PATH || '/portfolio/';
+  let base = process.env.BASE_PATH || '/';
   let port = 4173;
 
   for (let i = 0; i < args.length; i++) {

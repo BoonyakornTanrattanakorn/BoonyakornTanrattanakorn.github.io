@@ -4,13 +4,13 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 import { getMainPages, getProjectPages } from '../site/src/pages.js';
 import { aggregateSkills } from '../site/src/features/collections/selectors.js';
-import { normalizeBasePath, withBase } from '../site/src/utils/paths.js';
+import { SITE_ORIGIN, normalizeBasePath, withBase } from '../site/src/utils/paths.js';
 import { escapeHtml, escapeJsonForScript } from '../site/src/utils/html.js';
 import { validateAllContent } from '../site/src/content/validate.js';
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  let base = process.env.BASE_PATH || '/portfolio/';
+  let base = process.env.BASE_PATH || '/';
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--base' && args[i + 1]) {
       base = args[i + 1];
@@ -117,7 +117,7 @@ async function runBuild() {
 
   // 6. Prerender each page
   console.log(`5. Prerendering ${allPages.length} pages...`);
-  const ogImageUrl = 'https://boonyakorntanrattanakorn.github.io/portfolio/assets/avatar.jpg';
+  const ogImageUrl = `${SITE_ORIGIN}${withBase('assets/avatar.jpg', base)}`;
   for (const page of allPages) {
     const { html } = renderPage({
       componentKey: page.componentKey,
@@ -125,7 +125,7 @@ async function runBuild() {
       base,
     });
 
-    const pageCanonicalUrl = withBase(page.outputPath, base);
+    const pageCanonicalUrl = `${SITE_ORIGIN}${withBase(page.outputPath, base)}`;
     const finalHtml = `<!DOCTYPE html>
 <html lang="en">
   <head>

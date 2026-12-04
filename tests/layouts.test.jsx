@@ -9,7 +9,7 @@ describe('Shared layouts, navigation, and theme', () => {
   it('renders sidebar with navigation landmark and aria-current on active link', () => {
     const html = renderToString(
       <ThemeProvider>
-        <Sidebar currentNav="profile" base="/portfolio/" />
+        <Sidebar currentNav="profile" base="/" />
       </ThemeProvider>
     );
 
@@ -19,11 +19,11 @@ describe('Shared layouts, navigation, and theme', () => {
     // Profile link active
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('nav-btn active');
-    expect(html).toContain('href="/portfolio/profile.html"');
+    expect(html).toContain('href="/profile.html"');
 
     // Home link not active
-    expect(html).toContain('href="/portfolio/index.html"');
-    expect(html).not.toMatch(/class="[^"]*nav-btn active[^"]*"[^>]*href="\/portfolio\/index\.html"/);
+    expect(html).toContain('href="/index.html"');
+    expect(html).not.toMatch(/class="[^"]*nav-btn active[^"]*"[^>]*href="\/index\.html"/);
 
     // External social links
     expect(html).toContain('href="https://github.com/BoonyakornTanrattanakorn"');
@@ -62,13 +62,13 @@ describe('Shared layouts, navigation, and theme', () => {
         tags={['STM32', 'LoRa']}
         thumbnail="thumb.png"
         summary="A flight computer."
-        base="/portfolio/"
+        base="/"
       >
         <p>Project Narrative</p>
       </ProjectLayout>
     );
 
-    expect(html).toContain('href="/portfolio/projects.html"');
+    expect(html).toContain('href="/projects.html"');
     expect(html).toContain('← Back to Portfolio');
     expect(html).toContain('Sample Flight Computer');
     expect(html).toContain('2026');

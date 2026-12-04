@@ -58,7 +58,7 @@ jobs:
       - name: Build production site
         run: npm run build
         env:
-          BASE_PATH: /portfolio/
+          BASE_PATH: /
 
       - name: Verify production artifacts
         run: npm run verify:artifacts
@@ -86,7 +86,7 @@ jobs:
       - name: Build production site
         run: npm run build
         env:
-          BASE_PATH: /portfolio/
+          BASE_PATH: /
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -14,10 +14,10 @@ describe('dev mode and client-side routing resolution', () => {
       const r2 = resolveRouteFromPath('/index.html', '/');
       expect(r2.componentKey).toBe('home');
 
-      const r3 = resolveRouteFromPath('/portfolio/', '/portfolio/');
+      const r3 = resolveRouteFromPath('/sub/', '/sub/');
       expect(r3.componentKey).toBe('home');
 
-      const r4 = resolveRouteFromPath('/portfolio/index.html', '/portfolio/');
+      const r4 = resolveRouteFromPath('/sub/index.html', '/sub/');
       expect(r4.componentKey).toBe('home');
     });
 
@@ -25,7 +25,7 @@ describe('dev mode and client-side routing resolution', () => {
       const r1 = resolveRouteFromPath('/profile.html', '/');
       expect(r1.componentKey).toBe('profile');
 
-      const r2 = resolveRouteFromPath('/portfolio/profile.html', '/portfolio/');
+      const r2 = resolveRouteFromPath('/sub/profile.html', '/sub/');
       expect(r2.componentKey).toBe('profile');
     });
 
@@ -35,7 +35,7 @@ describe('dev mode and client-side routing resolution', () => {
       expect(r1.props.projects.length).toBe(9);
       expect(r1.props.projects).toEqual(ALL_PROJECTS);
 
-      const r2 = resolveRouteFromPath('/portfolio/projects.html', '/portfolio/');
+      const r2 = resolveRouteFromPath('/sub/projects.html', '/sub/');
       expect(r2.componentKey).toBe('projects');
     });
 
@@ -45,7 +45,7 @@ describe('dev mode and client-side routing resolution', () => {
       expect(r1.props.websites.length).toBe(2);
       expect(r1.props.websites).toEqual(ALL_WEBSITES);
 
-      const r2 = resolveRouteFromPath('/portfolio/websites.html', '/portfolio/');
+      const r2 = resolveRouteFromPath('/sub/websites.html', '/sub/');
       expect(r2.componentKey).toBe('websites');
     });
 
@@ -53,7 +53,7 @@ describe('dev mode and client-side routing resolution', () => {
       const r1 = resolveRouteFromPath('/cv.html', '/');
       expect(r1.componentKey).toBe('cv');
 
-      const r2 = resolveRouteFromPath('/portfolio/cv.html', '/portfolio/');
+      const r2 = resolveRouteFromPath('/sub/cv.html', '/sub/');
       expect(r2.componentKey).toBe('cv');
     });
 
@@ -63,7 +63,7 @@ describe('dev mode and client-side routing resolution', () => {
       expect(r1.props.slug).toBe('cursr-iv');
       expect(r1.props.title).toBe('Project CURSR-IV — Avionics');
 
-      const r2 = resolveRouteFromPath('/portfolio/projects/sph-simulator/index.html', '/portfolio/');
+      const r2 = resolveRouteFromPath('/sub/projects/sph-simulator/index.html', '/sub/');
       expect(r2.componentKey).toBe('project-detail');
       expect(r2.props.slug).toBe('sph-simulator');
     });
@@ -130,14 +130,6 @@ describe('dev mode and client-side routing resolution', () => {
 
     it('serves meshopt decoder vendor script with application/javascript content type', async () => {
       const res = await fetch(`http://localhost:${devPort}/assets/vendor/meshopt_decoder.js`);
-      expect(res.status).toBe(200);
-      expect(res.headers.get('content-type')).toContain('application/javascript');
-      const text = await res.text();
-      expect(text).toContain('MeshoptDecoder');
-    });
-
-    it('serves meshopt decoder vendor script under /portfolio/ base prefix', async () => {
-      const res = await fetch(`http://localhost:${devPort}/portfolio/assets/vendor/meshopt_decoder.js`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toContain('application/javascript');
       const text = await res.text();

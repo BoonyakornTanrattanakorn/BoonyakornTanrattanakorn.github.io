@@ -51,8 +51,6 @@ export function resolveRouteFromPath(pathname = '/', base = '/') {
   const normBase = base.endsWith('/') ? base : base + '/';
   if (cleanPath.startsWith(normBase)) {
     cleanPath = '/' + cleanPath.slice(normBase.length);
-  } else if (cleanPath.startsWith('/portfolio/')) {
-    cleanPath = '/' + cleanPath.slice('/portfolio/'.length);
   }
 
   // Normalize leading slash and strip trailing slash except for root

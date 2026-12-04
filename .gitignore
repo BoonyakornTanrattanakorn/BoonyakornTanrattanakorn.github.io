@@ -57,3 +57,6 @@ coverage/
 .bak 
 .mtc
 build/
+
+# Company-specific resumes live in the private resume repo
+resume/

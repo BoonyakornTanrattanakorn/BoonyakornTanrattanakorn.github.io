@@ -2,7 +2,7 @@ import { hydrateRoot, createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import { resolveRouteFromPath } from './content/data.js';
 import { normalizeBasePath } from './utils/paths.js';
-import '../assets/css/styles.css';
+import './styles.css';
 
 function getInitialData() {
   const script = document.getElementById('__PORTFOLIO_DATA__');

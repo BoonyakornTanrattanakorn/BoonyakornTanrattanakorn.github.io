@@ -41,6 +41,8 @@ export default [
   {
     ignores: [
       'dist/**',
+      'dist-ssr/**',
+      'public/**',
       'site/assets/**',
       'site/projects/**',
       'site/websites/**',

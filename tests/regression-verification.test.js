@@ -58,22 +58,6 @@ describe('Step 13: Final Regression and Architecture Verification', () => {
     }
   });
 
-  it('compatibility JSON endpoints exactly reflect canonical content data', () => {
-    const canonicalProjects = JSON.parse(fs.readFileSync(path.join(contentDir, 'projects.json'), 'utf8'));
-    const distProjects = JSON.parse(fs.readFileSync(path.join(distDir, 'projects', 'projects.json'), 'utf8'));
-    expect(distProjects).toEqual(canonicalProjects);
-
-    const canonicalWebsites = JSON.parse(fs.readFileSync(path.join(contentDir, 'websites.json'), 'utf8'));
-    const distWebsites = JSON.parse(fs.readFileSync(path.join(distDir, 'websites', 'websites.json'), 'utf8'));
-    expect(distWebsites).toEqual(canonicalWebsites);
-
-    for (const slug of canonicalProjects) {
-      const canonicalMeta = JSON.parse(fs.readFileSync(path.join(contentDir, 'projects', slug, 'meta.json'), 'utf8'));
-      const distMeta = JSON.parse(fs.readFileSync(path.join(distDir, 'projects', slug, 'meta.json'), 'utf8'));
-      expect(distMeta).toEqual(canonicalMeta);
-    }
-  });
-
   it('no legacy frontend files or dead code remain in the site source tree', () => {
     expect(fs.existsSync(path.join(root, 'site', 'index.html'))).toBe(false);
     expect(fs.existsSync(path.join(root, 'site', 'profile.html'))).toBe(false);

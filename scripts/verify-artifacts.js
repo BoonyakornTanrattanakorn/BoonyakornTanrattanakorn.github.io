@@ -49,25 +49,7 @@ export function verifyDistArtifacts({ distDir = path.join(process.cwd(), 'dist')
     errors.push('Missing or empty CV PDF in dist/CV/Boonyakorn_Tanrattanakorn_CV.pdf');
   }
 
-  // 4. Check compatibility JSON endpoints
-  const projectsJson = path.join(distDir, 'projects', 'projects.json');
-  const websitesJson = path.join(distDir, 'websites', 'websites.json');
-  if (!fs.existsSync(projectsJson) || fs.statSync(projectsJson).size === 0) {
-    errors.push('Missing or empty dist/projects/projects.json compatibility endpoint');
-  }
-  if (!fs.existsSync(websitesJson) || fs.statSync(websitesJson).size === 0) {
-    errors.push('Missing or empty dist/websites/websites.json compatibility endpoint');
-  }
-
-  // Check per-project and per-website meta.json
-  for (const p of projectsList) {
-    const metaPath = path.join(distDir, 'projects', p.slug, 'meta.json');
-    if (!fs.existsSync(metaPath) || fs.statSync(metaPath).size === 0) {
-      errors.push(`Missing or empty compatibility endpoint: projects/${p.slug}/meta.json`);
-    }
-  }
-
-  // 5. Check public assets
+  // 4. Check public assets
   const favicon = path.join(distDir, 'favicon.svg');
   if (!fs.existsSync(favicon) || fs.statSync(favicon).size === 0) {
     errors.push('Missing or empty dist/favicon.svg');
@@ -76,8 +58,12 @@ export function verifyDistArtifacts({ distDir = path.join(process.cwd(), 'dist')
   if (!fs.existsSync(avatar) || fs.statSync(avatar).size === 0) {
     errors.push('Missing or empty dist/assets/avatar.jpg');
   }
+  const meshopt = path.join(distDir, 'assets', 'vendor', 'meshopt_decoder.js');
+  if (!fs.existsSync(meshopt) || fs.statSync(meshopt).size === 0) {
+    errors.push('Missing or empty dist/assets/vendor/meshopt_decoder.js');
+  }
 
-  // 6. Ensure no temporary or source files leaked into dist
+  // 5. Ensure no temporary or source files leaked into dist
   function checkForbiddenFiles(dir) {
     for (const item of fs.readdirSync(dir)) {
       const fullPath = path.join(dir, item);

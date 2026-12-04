@@ -102,7 +102,7 @@ export function validateAllContent({ rootDir = process.cwd() } = {}) {
     }
     try {
       const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-      const mediaDir = path.join(rootDir, 'site', 'projects', slug);
+      const mediaDir = path.join(rootDir, 'public', 'projects', slug);
       const recordErrors = validateMetadataRecord(meta, { isWebsite: false, mediaDir });
       for (const err of recordErrors) {
         errors.push(`Project "${slug}": ${err}`);
@@ -125,7 +125,7 @@ export function validateAllContent({ rootDir = process.cwd() } = {}) {
     }
     try {
       const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-      const mediaDir = path.join(rootDir, 'site', 'websites', id);
+      const mediaDir = path.join(rootDir, 'public', 'websites', id);
       const recordErrors = validateMetadataRecord(meta, { isWebsite: true, mediaDir });
       for (const err of recordErrors) {
         errors.push(`Website "${id}": ${err}`);

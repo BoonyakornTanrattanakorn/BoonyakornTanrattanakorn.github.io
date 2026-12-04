@@ -20,20 +20,6 @@ function parseArgs() {
   return { base: normalizeBasePath(base) };
 }
 
-function copyRecursive(src, dest) {
-  if (!fs.existsSync(src)) return;
-  const stat = fs.statSync(src);
-  if (stat.isDirectory()) {
-    fs.mkdirSync(dest, { recursive: true });
-    for (const item of fs.readdirSync(src)) {
-      copyRecursive(path.join(src, item), path.join(dest, item));
-    }
-  } else {
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.copyFileSync(src, dest);
-  }
-}
-
 async function runBuild() {
   const { base } = parseArgs();
   console.log(`Building portfolio with base path: "${base}"...`);
@@ -180,93 +166,8 @@ async function runBuild() {
     fs.writeFileSync(destPath, finalHtml, 'utf8');
   }
 
-  // 7. Generate compatibility JSON endpoints at existing public manifest/metadata paths
-  console.log('6. Generating compatibility JSON endpoints in dist/...');
-  fs.mkdirSync(path.join(distDir, 'projects'), { recursive: true });
-  fs.copyFileSync(projectsManifestPath, path.join(distDir, 'projects', 'projects.json'));
-  for (const p of projectsList) {
-    const slug = p.slug;
-    const metaDest = path.join(distDir, 'projects', slug, 'meta.json');
-    fs.mkdirSync(path.dirname(metaDest), { recursive: true });
-    const metaSrc = path.join(contentDir, 'projects', slug, 'meta.json');
-    fs.copyFileSync(metaSrc, metaDest);
-  }
-
-  fs.mkdirSync(path.join(distDir, 'websites'), { recursive: true });
-  fs.copyFileSync(websitesManifestPath, path.join(distDir, 'websites', 'websites.json'));
-  for (const w of websitesList) {
-    const id = w.id;
-    const metaDest = path.join(distDir, 'websites', id, 'meta.json');
-    fs.mkdirSync(path.dirname(metaDest), { recursive: true });
-    const metaSrc = path.join(contentDir, 'websites', id, 'meta.json');
-    fs.copyFileSync(metaSrc, metaDest);
-  }
-
-  // 8. Copy public assets and CV documents
-  console.log('7. Copying public assets and CV documents...');
-  const faviconSrc = path.join(root, 'site', 'favicon.svg');
-  if (fs.existsSync(faviconSrc)) {
-    fs.copyFileSync(faviconSrc, path.join(distDir, 'favicon.svg'));
-  }
-
-  const cvDest = path.join(distDir, 'CV');
-  fs.mkdirSync(cvDest, { recursive: true });
-  const cvHtmlSrc = path.join(root, 'CV', 'Boonyakorn_Tanrattanakorn_CV.html');
-  if (!fs.existsSync(cvHtmlSrc)) {
-    throw new Error(`Required CV HTML artifact missing at: ${cvHtmlSrc}`);
-  }
-  const cvPdfSrc = path.join(root, 'CV', 'Boonyakorn_Tanrattanakorn_CV.pdf');
-  if (!fs.existsSync(cvPdfSrc)) {
-    throw new Error(`Required CV PDF artifact missing at: ${cvPdfSrc}`);
-  }
-  fs.copyFileSync(cvHtmlSrc, path.join(cvDest, 'Boonyakorn_Tanrattanakorn_CV.html'));
-  fs.copyFileSync(cvPdfSrc, path.join(cvDest, 'Boonyakorn_Tanrattanakorn_CV.pdf'));
-
-  const siteAssetsSrc = path.join(root, 'site', 'assets');
-  if (fs.existsSync(siteAssetsSrc)) {
-    copyRecursive(siteAssetsSrc, path.join(distDir, 'assets'));
-  }
-
-  // Copy project media
-  for (const p of projectsList) {
-    const slug = p.slug;
-    const projectSrc = path.join(root, 'site', 'projects', slug);
-    if (fs.existsSync(projectSrc)) {
-      for (const file of fs.readdirSync(projectSrc)) {
-        if (!file.endsWith('.html') && !file.endsWith('.md') && file !== 'meta.json') {
-          const fileSrc = path.join(projectSrc, file);
-          const fileDest = path.join(distDir, 'projects', slug, file);
-          copyRecursive(fileSrc, fileDest);
-        }
-      }
-    }
-  }
-
-  // Copy website media
-  for (const w of websitesList) {
-    const id = w.id;
-    const webSrc = path.join(root, 'site', 'websites', id);
-    if (fs.existsSync(webSrc)) {
-      for (const file of fs.readdirSync(webSrc)) {
-        if (!file.endsWith('.html') && !file.endsWith('.md') && file !== 'meta.json') {
-          const fileSrc = path.join(webSrc, file);
-          const fileDest = path.join(distDir, 'websites', id, file);
-          copyRecursive(fileSrc, fileDest);
-        }
-      }
-    }
-  }
-
-  // Copy vendor decoder script
-  const vendorDist = path.join(distDir, 'assets', 'vendor');
-  fs.mkdirSync(vendorDist, { recursive: true });
-  const meshoptSrc = path.join(root, 'node_modules', 'meshoptimizer', 'meshopt_decoder.cjs');
-  if (fs.existsSync(meshoptSrc)) {
-    fs.copyFileSync(meshoptSrc, path.join(vendorDist, 'meshopt_decoder.js'));
-  }
-
-  // 9. Clean up SSR bundle directory
-  console.log('8. Cleaning up temporary SSR bundle...');
+  // 7. Clean up SSR bundle directory
+  console.log('6. Cleaning up temporary SSR bundle...');
   fs.rmSync(ssrDir, { recursive: true, force: true });
 
   console.log(`Build complete! Static site generated in dist/ (${allPages.length} pages rendered).`);

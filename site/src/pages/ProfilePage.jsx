@@ -47,15 +47,6 @@ export default function ProfilePage({ base = '/' }) {
               LinkedIn
             </a>
           </li>
-          <li>
-            <a
-              href={withBase(PROFILE.cv.pdf, base)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Download CV (PDF)
-            </a>
-          </li>
         </ul>
 
         <h2>Highlights</h2>

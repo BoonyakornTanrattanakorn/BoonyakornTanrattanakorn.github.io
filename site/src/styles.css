@@ -162,7 +162,7 @@ footer { margin-top: 28px; color: var(--muted); font-size: 0.9rem }
 .sidebar-footer { font-size: 0.7rem; color: var(--muted); text-align: center; padding-top: 12px; border-top: 1px solid var(--border); line-height: 1.5 }
 .sidebar-footer a { color: var(--muted); text-decoration: underline }
 
-/* Full-height embeds (CV viewer) */
+/* Full-height embeds */
 .embed-frame { width: 100%; height: 100vh; border: none; display: block }
 
 /* ── Landing / About ── */
@@ -199,11 +199,6 @@ pre { background: var(--code-bg); padding: 14px; border-radius: 8px; overflow-x:
 .sidebar-profile-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center }
 .sidebar-nav { display: flex; flex-direction: column; gap: 6px }
 .page-title { margin: 8px 0 4px }
-.cv-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px }
-.cv-controls h1 { margin: 8px 0 4px; font-size: 1.4rem }
-.cv-links { display: flex; gap: 16px; align-items: center }
-.cv-link { font-size: 0.9rem; color: var(--link); text-decoration: none; font-weight: 500 }
-.cv-link:hover { text-decoration: underline }
 .not-found-page { padding: 2rem; text-align: center }
 .sort-label { margin-left: 8px }
 .tag-filters { display: inline-block; margin-left: 12px }

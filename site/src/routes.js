@@ -1,7 +1,6 @@
 import HomePage from './pages/HomePage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import CollectionPage from './pages/CollectionPage.jsx';
-import CvPage from './pages/CvPage.jsx';
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import {
@@ -20,7 +19,7 @@ export const MAIN_ROUTES = [
     outputPath: 'index.html',
     title: 'Boonyakorn Tanrattanakorn — Computer Engineering Portfolio',
     description:
-      'Boonyakorn Tanrattanakorn — Computer Engineering student at Chulalongkorn University. Embedded systems, FPGA, and full-stack projects, plus CV.',
+      'Boonyakorn Tanrattanakorn — Computer Engineering student at Chulalongkorn University. Embedded systems, FPGA, and full-stack projects.',
     componentKey: 'home',
     component: HomePage,
     getProps: () => ({ skills: ALL_SKILLS, projectCount: ALL_PROJECTS.length }),
@@ -78,24 +77,13 @@ export const MAIN_ROUTES = [
     }),
   },
   {
-    id: 'cv',
-    path: '/cv.html',
-    aliases: ['/cv'],
-    outputPath: 'cv.html',
-    title: 'CV — Boonyakorn Tanrattanakorn',
-    description:
-      'Curriculum vitae of Boonyakorn Tanrattanakorn, Computer Engineering student at Chulalongkorn University.',
-    componentKey: 'cv',
-    component: CvPage,
-    getProps: () => ({}),
-  },
-  {
     id: '404',
     path: '/404.html',
     aliases: [],
     outputPath: '404.html',
     title: 'Page Not Found — Boonyakorn Tanrattanakorn',
     description: 'The requested page could not be found.',
+    noindex: true,
     componentKey: '404',
     component: NotFoundPage,
     getProps: () => ({}),
@@ -105,7 +93,8 @@ export const MAIN_ROUTES = [
 export const PROJECT_DETAIL_ROUTE = {
   componentKey: 'project-detail',
   component: ProjectDetailPage,
-  getTitle: (props = {}) => `${props.title || props.slug || 'Project'} — Project`,
+  getTitle: (props = {}) =>
+    `${props.title || props.slug || 'Project'} — Boonyakorn Tanrattanakorn`,
   getDescription: (props = {}) => props.summary || `${props.title || props.slug} case study`,
   getProps: (project) => {
     const slug = project.slug || project.id;
@@ -134,6 +123,7 @@ export function getMainPages() {
     outputPath: route.outputPath,
     title: route.title,
     description: route.description,
+    noindex: Boolean(route.noindex),
     componentKey: route.componentKey,
     component: route.component,
     props: route.getProps(),

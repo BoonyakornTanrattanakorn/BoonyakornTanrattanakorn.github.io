@@ -5,6 +5,7 @@ import { build } from 'vite';
 import { SITE_ORIGIN, normalizeBasePath, withBase } from '../site/src/utils/paths.js';
 import { escapeHtml, escapeJsonForScript } from '../site/src/utils/html.js';
 import { PROFILE } from '../site/content/profile.js';
+import { buildPersonJsonLd, buildRobots, buildSitemap, pageUrl } from '../site/src/utils/seo.js';
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -86,7 +87,10 @@ async function runBuild() {
       base,
     });
 
-    const pageCanonicalUrl = `${SITE_ORIGIN}${withBase(page.outputPath, base)}`;
+    const pageCanonicalUrl = pageUrl(page.outputPath, base);
+    const robotsMeta = page.noindex ? '\n    <meta name="robots" content="noindex" />' : '';
+    const jsonLd =
+      page.componentKey === 'home' ? `\n    ${buildPersonJsonLd(PROFILE, base)}` : '';
     const finalHtml = `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -94,11 +98,14 @@ async function runBuild() {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(page.title)}</title>
     <meta name="description" content="${escapeHtml(page.description)}" />
+    <meta name="author" content="${escapeHtml(PROFILE.name)}" />${robotsMeta}
     <link rel="canonical" href="${pageCanonicalUrl}" />
     <link rel="icon" href="${withBase('favicon.svg', base)}" type="image/svg+xml" />
 
     <!-- Open Graph / social preview -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="${page.componentKey === 'home' || page.componentKey === 'profile' ? 'profile' : 'website'}" />
+    <meta property="og:site_name" content="${escapeHtml(PROFILE.name)}" />
+    <meta property="og:image:alt" content="${escapeHtml(PROFILE.avatar.alt)}" />
     <meta property="og:title" content="${escapeHtml(page.title)}" />
     <meta property="og:description" content="${escapeHtml(page.description)}" />
     <meta property="og:image" content="${ogImageUrl}" />
@@ -106,7 +113,7 @@ async function runBuild() {
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${escapeHtml(page.title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
-    <meta name="twitter:image" content="${ogImageUrl}" />
+    <meta name="twitter:image" content="${ogImageUrl}" />${jsonLd}
 
     <!-- Theme before paint -->
     <script>
@@ -141,8 +148,17 @@ async function runBuild() {
     fs.writeFileSync(destPath, finalHtml, 'utf8');
   }
 
-  // 6. Clean up SSR bundle directory
-  console.log('6. Cleaning up temporary SSR bundle...');
+  // 6. Search-engine files: sitemap.xml and robots.txt
+  console.log('6. Writing sitemap.xml and robots.txt...');
+  fs.writeFileSync(
+    path.join(distDir, 'sitemap.xml'),
+    buildSitemap(allPages, base),
+    'utf8'
+  );
+  fs.writeFileSync(path.join(distDir, 'robots.txt'), buildRobots(base), 'utf8');
+
+  // 7. Clean up SSR bundle directory
+  console.log('7. Cleaning up temporary SSR bundle...');
   fs.rmSync(ssrDir, { recursive: true, force: true });
 
   console.log(`Build complete! Static site generated in dist/ (${allPages.length} pages rendered).`);

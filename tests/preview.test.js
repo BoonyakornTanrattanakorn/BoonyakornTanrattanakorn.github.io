@@ -4,7 +4,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { createPreviewServer } from '../scripts/preview.js';
 import { PROFILE } from '../site/content/profile.js';
-import { withBase } from '../site/src/utils/paths.js';
 
 describe('static preview server and URL compatibility', () => {
   let serverSub;
@@ -35,8 +34,6 @@ describe('static preview server and URL compatibility', () => {
       '<!doctype html><html><body>Project CURSR-IV</body></html>'
     );
     writeFixture('404.html', '<!doctype html><html><body>404 — Page Not Found</body></html>');
-    writeFixture(PROFILE.cv.html, `<!doctype html><html><body>${PROFILE.name} CV</body></html>`);
-    writeFixture(PROFILE.cv.pdf, '%PDF-1.4\n%test\n');
 
     await new Promise((resolve) => {
       serverSub = createPreviewServer({ base: '/sub/', port: 0, distDir: fixtureDir });
@@ -121,18 +118,6 @@ describe('static preview server and URL compatibility', () => {
     it('returns 404 for paths outside base', async () => {
       const res = await fetch(`http://127.0.0.1:${portSub}/random-outside-path`);
       expect(res.status).toBe(404);
-    });
-
-    it('serves CV HTML and PDF documents', async () => {
-      const htmlRes = await fetch(
-        `http://127.0.0.1:${portSub}${withBase(PROFILE.cv.html, '/sub/')}`
-      );
-      expect(htmlRes.status).toBe(200);
-      const pdfRes = await fetch(
-        `http://127.0.0.1:${portSub}${withBase(PROFILE.cv.pdf, '/sub/')}`
-      );
-      expect(pdfRes.status).toBe(200);
-      expect(pdfRes.headers.get('content-type')).toBe('application/pdf');
     });
   });
 

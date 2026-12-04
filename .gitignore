@@ -5,9 +5,7 @@ coverage/
 .vite/
 .venv/
 
-# RenderCV byproducts
+# Private CV & resume variants
+CV/
 *.typ
-CV/Boonyakorn_Tanrattanakorn_CV.md
-
-# Private resume variants
 resume/

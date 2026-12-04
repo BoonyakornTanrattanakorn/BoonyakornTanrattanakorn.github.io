@@ -2,8 +2,6 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createServer } from 'vite';
 import { resolveRouteFromPath } from '../site/src/routes.js';
 import { ALL_PROJECTS, ALL_WEBSITES, ALL_SKILLS, getProjectMedia } from '../site/src/content/index.js';
-import { PROFILE } from '../site/content/profile.js';
-import { withBase } from '../site/src/utils/paths.js';
 
 describe('dev mode and client-side routing resolution', () => {
   describe('resolveRouteFromPath', () => {
@@ -50,14 +48,6 @@ describe('dev mode and client-side routing resolution', () => {
 
       const r2 = resolveRouteFromPath('/sub/websites.html', '/sub/');
       expect(r2.componentKey).toBe('websites');
-    });
-
-    it('resolves cv page', () => {
-      const r1 = resolveRouteFromPath('/cv.html', '/');
-      expect(r1.componentKey).toBe('cv');
-
-      const r2 = resolveRouteFromPath('/sub/cv.html', '/sub/');
-      expect(r2.componentKey).toBe('cv');
     });
 
     it('resolves project detail page with slug and metadata', () => {
@@ -111,20 +101,6 @@ describe('dev mode and client-side routing resolution', () => {
       const res = await fetch(`http://127.0.0.1:${devPort}${posterUrl}`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toContain('image/png');
-    });
-
-    it('serves CV HTML document with text/html content type', async () => {
-      const res = await fetch(`http://127.0.0.1:${devPort}${withBase(PROFILE.cv.html, '/')}`);
-      expect(res.status).toBe(200);
-      expect(res.headers.get('content-type')).toContain('text/html');
-      const text = await res.text();
-      expect(text).toContain(PROFILE.name);
-    });
-
-    it('serves CV PDF document with application/pdf content type', async () => {
-      const res = await fetch(`http://127.0.0.1:${devPort}${withBase(PROFILE.cv.pdf, '/')}`);
-      expect(res.status).toBe(200);
-      expect(res.headers.get('content-type')).toContain('application/pdf');
     });
 
     it('serves favicon with image/svg+xml content type', async () => {

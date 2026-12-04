@@ -1,8 +1,10 @@
-import { withBase } from '../../../src/utils/paths.js';
+import { createProjectMedia } from '../../../src/content/index.js';
 import ModelViewer from '../../../src/components/ModelViewer.jsx';
 
-export default function AutomatedMeasuringEquipmentBody({ base = '/' }) {
-  const modelSrc = withBase('projects/automated-measuring-equipment/ame.glb', base);
+const defaultMedia = createProjectMedia('automated-measuring-equipment');
+
+export default function AutomatedMeasuringEquipmentBody({ base = '/', media = defaultMedia }) {
+  const modelSrc = media('ame.glb');
 
   return (
     <>

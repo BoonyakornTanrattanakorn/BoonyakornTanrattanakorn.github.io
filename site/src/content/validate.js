@@ -1,13 +1,27 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import {
+  ALL_PROJECTS,
+  ALL_WEBSITES,
+  PROJECT_BODIES,
+  PROJECT_MEDIA,
+  WEBSITE_MEDIA,
+} from './index.js';
 
 export const VALID_WEBSITE_STATUSES = ['live', 'wip', 'archived'];
 
-export function validateMetadataRecord(item, { isWebsite = false, mediaDir } = {}) {
+export function validateMetadataRecord(
+  item,
+  { isWebsite = false, mediaFiles = null, requireOrder = false } = {}
+) {
   const errors = [];
 
   if (!item || typeof item !== 'object') {
     return ['Item metadata must be an object'];
+  }
+
+  if (requireOrder) {
+    if (typeof item.order !== 'number' || !Number.isFinite(item.order)) {
+      errors.push('Missing or non-numeric required field "order"');
+    }
   }
 
   // Common required string fields
@@ -53,10 +67,16 @@ export function validateMetadataRecord(item, { isWebsite = false, mediaDir } = {
 
   // Thumbnail check (allow intentionally empty strings)
   if (item.thumbnail && typeof item.thumbnail === 'string' && item.thumbnail.trim() !== '') {
-    if (mediaDir) {
-      const thumbPath = path.join(mediaDir, item.thumbnail.trim());
-      if (!fs.existsSync(thumbPath)) {
-        errors.push(`Referenced thumbnail file does not exist: "${thumbPath}"`);
+    const thumb = item.thumbnail.trim();
+    if (
+      mediaFiles &&
+      !thumb.startsWith('http://') &&
+      !thumb.startsWith('https://') &&
+      !thumb.startsWith('data:') &&
+      !thumb.startsWith('/')
+    ) {
+      if (!mediaFiles[thumb]) {
+        errors.push(`Referenced thumbnail file does not exist: "${thumb}"`);
       }
     }
   }
@@ -64,74 +84,58 @@ export function validateMetadataRecord(item, { isWebsite = false, mediaDir } = {
   return errors;
 }
 
-export function validateAllContent({ rootDir = process.cwd() } = {}) {
+export function validateAllContent({
+  projects = ALL_PROJECTS,
+  websites = ALL_WEBSITES,
+  projectBodies = PROJECT_BODIES,
+  projectMedia = PROJECT_MEDIA,
+  websiteMedia = WEBSITE_MEDIA,
+} = {}) {
   const errors = [];
-  const contentDir = path.join(rootDir, 'site', 'content');
-  const projectsManifestPath = path.join(contentDir, 'projects.json');
-  const websitesManifestPath = path.join(contentDir, 'websites.json');
-
-  if (!fs.existsSync(projectsManifestPath)) {
-    return { valid: false, errors: [`Missing projects manifest: ${projectsManifestPath}`] };
-  }
-  if (!fs.existsSync(websitesManifestPath)) {
-    return { valid: false, errors: [`Missing websites manifest: ${websitesManifestPath}`] };
-  }
-
-  const projects = JSON.parse(fs.readFileSync(projectsManifestPath, 'utf8'));
-  const websites = JSON.parse(fs.readFileSync(websitesManifestPath, 'utf8'));
 
   if (!Array.isArray(projects) || projects.length === 0) {
-    errors.push('Projects manifest must be a non-empty array of slugs');
+    errors.push('Projects collection must be a non-empty array');
   }
   if (!Array.isArray(websites) || websites.length === 0) {
-    errors.push('Websites manifest must be a non-empty array of IDs');
+    errors.push('Websites collection must be a non-empty array');
   }
 
-  // Check unique IDs across both collections
   const seenIds = new Set();
-  for (const slug of projects) {
+  for (const project of projects) {
+    const slug = project.slug || project.id;
     if (seenIds.has(slug)) {
       errors.push(`Duplicate ID detected: "${slug}"`);
     }
     seenIds.add(slug);
 
-    const metaPath = path.join(contentDir, 'projects', slug, 'meta.json');
-    if (!fs.existsSync(metaPath)) {
-      errors.push(`Missing project meta.json for "${slug}" at ${metaPath}`);
-      continue;
+    if (!projectBodies[slug]) {
+      errors.push(`Project "${slug}": Missing Body.jsx component`);
     }
-    try {
-      const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-      const mediaDir = path.join(rootDir, 'public', 'projects', slug);
-      const recordErrors = validateMetadataRecord(meta, { isWebsite: false, mediaDir });
-      for (const err of recordErrors) {
-        errors.push(`Project "${slug}": ${err}`);
-      }
-    } catch (e) {
-      errors.push(`Project "${slug}" has malformed JSON: ${e.message}`);
+
+    const recordErrors = validateMetadataRecord(project, {
+      isWebsite: false,
+      mediaFiles: projectMedia[slug] || {},
+      requireOrder: true,
+    });
+    for (const err of recordErrors) {
+      errors.push(`Project "${slug}": ${err}`);
     }
   }
 
-  for (const id of websites) {
+  for (const website of websites) {
+    const id = website.id;
     if (seenIds.has(id)) {
       errors.push(`Duplicate ID detected: "${id}"`);
     }
     seenIds.add(id);
 
-    const metaPath = path.join(contentDir, 'websites', id, 'meta.json');
-    if (!fs.existsSync(metaPath)) {
-      errors.push(`Missing website meta.json for "${id}" at ${metaPath}`);
-      continue;
-    }
-    try {
-      const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-      const mediaDir = path.join(rootDir, 'public', 'websites', id);
-      const recordErrors = validateMetadataRecord(meta, { isWebsite: true, mediaDir });
-      for (const err of recordErrors) {
-        errors.push(`Website "${id}": ${err}`);
-      }
-    } catch (e) {
-      errors.push(`Website "${id}" has malformed JSON: ${e.message}`);
+    const recordErrors = validateMetadataRecord(website, {
+      isWebsite: true,
+      mediaFiles: websiteMedia[id] || {},
+      requireOrder: true,
+    });
+    for (const err of recordErrors) {
+      errors.push(`Website "${id}": ${err}`);
     }
   }
 

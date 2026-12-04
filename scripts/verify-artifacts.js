@@ -1,8 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createServer } from 'vite';
 import { getMainPages, getProjectPages } from '../site/src/pages.js';
 
-export function verifyDistArtifacts({ distDir = path.join(process.cwd(), 'dist') } = {}) {
+export function verifyDistArtifacts({
+  distDir = path.join(process.cwd(), 'dist'),
+  projects = [],
+} = {}) {
   const errors = [];
 
   if (!fs.existsSync(distDir)) {
@@ -20,16 +24,8 @@ export function verifyDistArtifacts({ distDir = path.join(process.cwd(), 'dist')
     }
   }
 
-  // 2. Check all 9 project pages
-  const contentDir = path.join(process.cwd(), 'site', 'content');
-  const projectsList = JSON.parse(fs.readFileSync(path.join(contentDir, 'projects.json'), 'utf8')).map((slug) => {
-    return {
-      slug,
-      ...JSON.parse(fs.readFileSync(path.join(contentDir, 'projects', slug, 'meta.json'), 'utf8')),
-    };
-  });
-
-  const projectPages = getProjectPages(projectsList);
+  // 2. Check all project pages
+  const projectPages = getProjectPages(projects);
   for (const p of projectPages) {
     const pagePath = path.join(distDir, p.outputPath);
     if (!fs.existsSync(pagePath)) {
@@ -90,13 +86,24 @@ export function verifyDistArtifacts({ distDir = path.join(process.cwd(), 'dist')
 }
 
 if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('scripts/verify-artifacts.js')) {
-  const result = verifyDistArtifacts();
-  if (!result.valid) {
-    console.error('Artifact verification failed:');
-    for (const err of result.errors) {
-      console.error(` - ${err}`);
+  const vite = await createServer({
+    server: { middlewareMode: true },
+    appType: 'custom',
+    optimizeDeps: { noDiscovery: true, include: [] },
+  });
+  try {
+    const { ALL_PROJECTS } = await vite.ssrLoadModule('/site/src/content/index.js');
+    const result = verifyDistArtifacts({ projects: ALL_PROJECTS });
+    if (!result.valid) {
+      console.error('Artifact verification failed:');
+      for (const err of result.errors) {
+        console.error(` - ${err}`);
+      }
+      process.exitCode = 1;
+    } else {
+      console.log('Artifact verification passed! All required production artifacts are present and clean.');
     }
-    process.exit(1);
+  } finally {
+    await vite.close();
   }
-  console.log('Artifact verification passed! All required production artifacts are present and clean.');
 }

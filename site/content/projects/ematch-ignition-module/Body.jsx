@@ -1,12 +1,15 @@
 import { withBase } from '../../../src/utils/paths.js';
+import { createProjectMedia } from '../../../src/content/index.js';
 import ProjectFigure from '../../../src/components/ProjectFigure.jsx';
 import ModelViewer from '../../../src/components/ModelViewer.jsx';
 
-export default function EmatchIgnitionModuleBody({ base = '/' }) {
-  const modelSrc = withBase('projects/ematch-ignition-module/ignition_module.glb', base);
-  const mosfetImg = withBase('projects/ematch-ignition-module/weirdly_hot_mosfet.jpg', base);
-  const scopeImg = withBase('projects/ematch-ignition-module/oscilloscope_test.jpg', base);
-  const dummyImg = withBase('projects/ematch-ignition-module/dummy_load_test.jpg', base);
+const defaultMedia = createProjectMedia('ematch-ignition-module');
+
+export default function EmatchIgnitionModuleBody({ base = '/', media = defaultMedia }) {
+  const modelSrc = media('ignition_module.glb');
+  const mosfetImg = media('weirdly_hot_mosfet.jpg');
+  const scopeImg = media('oscilloscope_test.jpg');
+  const dummyImg = media('dummy_load_test.jpg');
 
   return (
     <>

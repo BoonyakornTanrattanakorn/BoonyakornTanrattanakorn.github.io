@@ -16,12 +16,21 @@ export default function Card({
   const isArchived = status === 'archived';
 
   let thumbnailSrc = null;
-  if (item.thumbnail && !imageError) {
-    const rawThumb = String(item.thumbnail).trim();
-    if (rawThumb.startsWith('http://') || rawThumb.startsWith('https://')) {
-      thumbnailSrc = rawThumb;
-    } else {
-      thumbnailSrc = withBase(`${mediaBase}${itemId}/${rawThumb}`, base);
+  if (!imageError) {
+    if (item.thumbnailUrl) {
+      thumbnailSrc = item.thumbnailUrl;
+    } else if (item.thumbnail) {
+      const rawThumb = String(item.thumbnail).trim();
+      if (
+        rawThumb.startsWith('http://') ||
+        rawThumb.startsWith('https://') ||
+        rawThumb.startsWith('data:') ||
+        rawThumb.startsWith('/')
+      ) {
+        thumbnailSrc = rawThumb;
+      } else {
+        thumbnailSrc = withBase(`${mediaBase}${itemId}/${rawThumb}`, base);
+      }
     }
   }
 

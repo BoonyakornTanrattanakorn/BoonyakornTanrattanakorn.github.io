@@ -1,8 +1,10 @@
-import { withBase } from '../../../src/utils/paths.js';
+import { createProjectMedia } from '../../../src/content/index.js';
 import ProjectFigure from '../../../src/components/ProjectFigure.jsx';
 
-export default function WeatherStationBody({ base = '/' }) {
-  const rainGaugeImg = withBase('projects/weather-station/rain-gauge.jpg', base);
+const defaultMedia = createProjectMedia('weather-station');
+
+export default function WeatherStationBody({ media = defaultMedia }) {
+  const rainGaugeImg = media('rain-gauge.jpg');
 
   return (
     <>

@@ -2,11 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
-import { getMainPages, getProjectPages } from '../site/src/pages.js';
-import { aggregateSkills } from '../site/src/features/collections/selectors.js';
 import { SITE_ORIGIN, normalizeBasePath, withBase } from '../site/src/utils/paths.js';
 import { escapeHtml, escapeJsonForScript } from '../site/src/utils/html.js';
-import { validateAllContent } from '../site/src/content/validate.js';
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -27,21 +24,37 @@ async function runBuild() {
   const root = process.cwd();
   const distDir = path.join(root, 'dist');
   const ssrDir = path.join(root, 'dist-ssr');
-  const contentDir = path.join(root, 'site', 'content');
 
-  // 1. Validate content before building
-  console.log('1. Validating canonical content...');
-  const validation = validateAllContent({ rootDir: root });
+  // 1. Build SSR bundle with Vite first so build & validation share the same loaded content
+  console.log('1. Building SSR bundle...');
+  await build({
+    base,
+    build: {
+      ssr: 'site/src/entry-server.jsx',
+      outDir: ssrDir,
+      emptyOutDir: true,
+    },
+  });
+
+  // 2. Load SSR bundle and validate canonical content
+  const ssrEntryPath = path.join(ssrDir, 'entry-server.js');
+  const { renderPage, getPrerenderManifest, validateAllContent } = await import(
+    pathToFileURL(ssrEntryPath).href
+  );
+
+  console.log('2. Validating canonical content...');
+  const validation = validateAllContent();
   if (!validation.valid) {
     console.error('Content validation failed:');
     for (const err of validation.errors) {
       console.error(` - ${err}`);
     }
+    fs.rmSync(ssrDir, { recursive: true, force: true });
     process.exit(1);
   }
 
-  // 2. Build client assets with Vite
-  console.log('2. Building client bundle...');
+  // 3. Build client assets with Vite (includes publicDir assets & hashed content media)
+  console.log('3. Building client bundle...');
   await build({
     base,
     build: {
@@ -58,50 +71,11 @@ async function runBuild() {
   const cssTags = cssMatches.join('\n    ');
   const scriptTags = scriptMatches.join('\n    ');
 
-  // 3. Build SSR bundle with Vite
-  console.log('3. Building SSR bundle...');
-  await build({
-    base,
-    build: {
-      ssr: 'site/src/entry-server.jsx',
-      outDir: ssrDir,
-      emptyOutDir: true,
-    },
-  });
-
-  // 4. Load SSR bundle
-  const ssrEntryPath = path.join(ssrDir, 'entry-server.js');
-  const { renderPage } = await import(pathToFileURL(ssrEntryPath).href);
-
-  // 5. Gather pages from canonical content
+  // 4. Gather pages from the SSR content manifest
   console.log('4. Gathering canonical page manifest...');
-  const projectsManifestPath = path.join(contentDir, 'projects.json');
-  const rawSlugs = JSON.parse(fs.readFileSync(projectsManifestPath, 'utf8'));
-  const projectsList = rawSlugs.map((slug) => {
-    const metaPath = path.join(contentDir, 'projects', slug, 'meta.json');
-    const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-    return { id: slug, slug, ...meta };
-  });
+  const { allPages } = getPrerenderManifest();
 
-  const websitesManifestPath = path.join(contentDir, 'websites.json');
-  const rawWebsiteIds = JSON.parse(fs.readFileSync(websitesManifestPath, 'utf8'));
-  const websitesList = rawWebsiteIds.map((id) => {
-    const metaPath = path.join(contentDir, 'websites', id, 'meta.json');
-    const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-    return { id, ...meta };
-  });
-
-  const skills = aggregateSkills(projectsList);
-  const mainPages = getMainPages({
-    skills,
-    projectCount: projectsList.length,
-    projects: projectsList,
-    websites: websitesList,
-  });
-  const projectPages = getProjectPages(projectsList);
-  const allPages = [...mainPages, ...projectPages];
-
-  // 6. Prerender each page
+  // 5. Prerender each page
   console.log(`5. Prerendering ${allPages.length} pages...`);
   const ogImageUrl = `${SITE_ORIGIN}${withBase('assets/avatar.jpg', base)}`;
   for (const page of allPages) {
@@ -166,7 +140,7 @@ async function runBuild() {
     fs.writeFileSync(destPath, finalHtml, 'utf8');
   }
 
-  // 7. Clean up SSR bundle directory
+  // 6. Clean up SSR bundle directory
   console.log('6. Cleaning up temporary SSR bundle...');
   fs.rmSync(ssrDir, { recursive: true, force: true });
 

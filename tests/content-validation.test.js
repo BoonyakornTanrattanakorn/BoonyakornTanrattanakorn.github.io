@@ -69,7 +69,7 @@ describe('Metadata validation', () => {
     };
     const errors = validateMetadataRecord(missingThumb, {
       isWebsite: false,
-      mediaDir: 'public/projects/cursr-iv',
+      mediaFiles: { 'FC.glb': '/assets/FC.glb' },
     });
     expect(errors.some((e) => e.includes('Referenced thumbnail file does not exist'))).toBe(true);
   });

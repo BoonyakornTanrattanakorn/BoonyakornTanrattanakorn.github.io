@@ -1,27 +1,8 @@
 import ProjectLayout from '../components/ProjectLayout.jsx';
 import { withBase } from '../utils/paths.js';
+import { PROJECT_BODIES, createProjectMedia, getProjectMedia } from '../content/index.js';
 
-import XsrtRocketTestBenchBody from '../../content/projects/xsrt-rocket-test-bench/Body.jsx';
-import EmatchIgnitionModuleBody from '../../content/projects/ematch-ignition-module/Body.jsx';
-import EngineeringInternshipBody from '../../content/projects/engineering-internship/Body.jsx';
-import CursrIvBody from '../../content/projects/cursr-iv/Body.jsx';
-import FpgaVideoPlayerBody from '../../content/projects/fpga-video-player/Body.jsx';
-import WeatherStationBody from '../../content/projects/weather-station/Body.jsx';
-import SphSimulatorBody from '../../content/projects/sph-simulator/Body.jsx';
-import ThamroiBody from '../../content/projects/thamroi/Body.jsx';
-import AutomatedMeasuringEquipmentBody from '../../content/projects/automated-measuring-equipment/Body.jsx';
-
-export const PROJECT_BODIES = {
-  'xsrt-rocket-test-bench': XsrtRocketTestBenchBody,
-  'ematch-ignition-module': EmatchIgnitionModuleBody,
-  'engineering-internship': EngineeringInternshipBody,
-  'cursr-iv': CursrIvBody,
-  'fpga-video-player': FpgaVideoPlayerBody,
-  'weather-station': WeatherStationBody,
-  'sph-simulator': SphSimulatorBody,
-  'thamroi': ThamroiBody,
-  'automated-measuring-equipment': AutomatedMeasuringEquipmentBody,
-};
+export { PROJECT_BODIES };
 
 export default function ProjectDetailPage({
   slug,
@@ -32,21 +13,25 @@ export default function ProjectDetailPage({
   role,
   tags = [],
   thumbnail,
+  thumbnailUrl,
   base = '/',
 }) {
   const BodyComponent = PROJECT_BODIES[slug];
+  const media = createProjectMedia(slug);
 
-  let resolvedThumbnail = thumbnail;
-  if (
-    thumbnail &&
-    typeof thumbnail === 'string' &&
-    thumbnail.trim() !== '' &&
-    !thumbnail.startsWith('http://') &&
-    !thumbnail.startsWith('https://') &&
-    !thumbnail.startsWith('data:') &&
-    !thumbnail.startsWith('/')
-  ) {
-    resolvedThumbnail = withBase(`projects/${slug}/${thumbnail.trim()}`, base);
+  let resolvedThumbnail = thumbnailUrl || '';
+  if (!resolvedThumbnail && thumbnail && typeof thumbnail === 'string' && thumbnail.trim() !== '') {
+    const trimmed = thumbnail.trim();
+    if (
+      trimmed.startsWith('http://') ||
+      trimmed.startsWith('https://') ||
+      trimmed.startsWith('data:') ||
+      trimmed.startsWith('/')
+    ) {
+      resolvedThumbnail = trimmed;
+    } else {
+      resolvedThumbnail = getProjectMedia(slug, trimmed) || withBase(`projects/${slug}/${trimmed}`, base);
+    }
   }
 
   return (
@@ -61,7 +46,7 @@ export default function ProjectDetailPage({
       base={base}
     >
       {BodyComponent ? (
-        <BodyComponent base={base} slug={slug} />
+        <BodyComponent base={base} slug={slug} media={media} />
       ) : (
         <p>Project details for {slug}.</p>
       )}

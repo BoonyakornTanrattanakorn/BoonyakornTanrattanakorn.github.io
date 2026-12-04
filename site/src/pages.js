@@ -98,7 +98,7 @@ export function getProjectPages(projectsList = []) {
     const organization = project.organization || '';
     const role = project.role || '';
     const tags = Array.isArray(project.tags) ? project.tags : [];
-    const thumbnail = project.thumbnail || '';
+    const thumbnail = project.thumbnailUrl || project.thumbnail || '';
     return {
       id: `project:${slug}`,
       outputPath: `projects/${slug}/index.html`,

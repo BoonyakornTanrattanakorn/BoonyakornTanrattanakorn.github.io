@@ -1,8 +1,10 @@
-import { withBase } from '../../../src/utils/paths.js';
+import { createProjectMedia } from '../../../src/content/index.js';
 import ModelViewer from '../../../src/components/ModelViewer.jsx';
 
-export default function CursrIvBody({ base = '/' }) {
-  const modelSrc = withBase('projects/cursr-iv/FC.glb', base);
+const defaultMedia = createProjectMedia('cursr-iv');
+
+export default function CursrIvBody({ base = '/', media = defaultMedia }) {
+  const modelSrc = media('FC.glb');
 
   return (
     <>

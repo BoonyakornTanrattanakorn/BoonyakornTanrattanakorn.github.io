@@ -1,10 +1,12 @@
-import { withBase } from '../../../src/utils/paths.js';
+import { createProjectMedia } from '../../../src/content/index.js';
 import ProjectFigure from '../../../src/components/ProjectFigure.jsx';
 
-export default function EngineeringInternshipBody({ base = '/' }) {
-  const debuggingImg = withBase('projects/engineering-internship/debugging.jpg', base);
-  const cadImg = withBase('projects/engineering-internship/CAD.png', base);
-  const electrolysisImg = withBase('projects/engineering-internship/electrolysis.jpg', base);
+const defaultMedia = createProjectMedia('engineering-internship');
+
+export default function EngineeringInternshipBody({ media = defaultMedia }) {
+  const debuggingImg = media('debugging.jpg');
+  const cadImg = media('CAD.png');
+  const electrolysisImg = media('electrolysis.jpg');
 
   return (
     <>

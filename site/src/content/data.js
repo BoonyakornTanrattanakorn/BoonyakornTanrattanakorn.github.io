@@ -1,48 +1,18 @@
-import projectsManifest from '../../content/projects.json';
-import websitesManifest from '../../content/websites.json';
-import { aggregateSkills } from '../features/collections/selectors.js';
+import {
+  ALL_PROJECTS,
+  ALL_WEBSITES,
+  ALL_SKILLS,
+  PROJECT_METAS,
+  WEBSITE_METAS,
+} from './index.js';
 
-import ameMeta from '../../content/projects/automated-measuring-equipment/meta.json';
-import cursrMeta from '../../content/projects/cursr-iv/meta.json';
-import ematchMeta from '../../content/projects/ematch-ignition-module/meta.json';
-import internshipMeta from '../../content/projects/engineering-internship/meta.json';
-import fpgaMeta from '../../content/projects/fpga-video-player/meta.json';
-import sphMeta from '../../content/projects/sph-simulator/meta.json';
-import thamroiMeta from '../../content/projects/thamroi/meta.json';
-import weatherMeta from '../../content/projects/weather-station/meta.json';
-import xsrtMeta from '../../content/projects/xsrt-rocket-test-bench/meta.json';
-
-import accMeta from '../../content/websites/ACC26FlightDataVisualization/meta.json';
-import bandMeta from '../../content/websites/BandResistorColorCodeCalculator/meta.json';
-
-export const PROJECT_METAS = {
-  'automated-measuring-equipment': ameMeta,
-  'cursr-iv': cursrMeta,
-  'ematch-ignition-module': ematchMeta,
-  'engineering-internship': internshipMeta,
-  'fpga-video-player': fpgaMeta,
-  'sph-simulator': sphMeta,
-  thamroi: thamroiMeta,
-  'weather-station': weatherMeta,
-  'xsrt-rocket-test-bench': xsrtMeta,
+export {
+  ALL_PROJECTS,
+  ALL_WEBSITES,
+  ALL_SKILLS,
+  PROJECT_METAS,
+  WEBSITE_METAS,
 };
-
-export const WEBSITE_METAS = {
-  ACC26FlightDataVisualization: accMeta,
-  BandResistorColorCodeCalculator: bandMeta,
-};
-
-export const ALL_PROJECTS = projectsManifest.map((slug) => ({
-  slug,
-  ...(PROJECT_METAS[slug] || {}),
-}));
-
-export const ALL_WEBSITES = websitesManifest.map((id) => ({
-  id,
-  ...(WEBSITE_METAS[id] || {}),
-}));
-
-export const ALL_SKILLS = aggregateSkills(ALL_PROJECTS);
 
 export function resolveRouteFromPath(pathname = '/', base = '/') {
   let cleanPath = pathname || '/';

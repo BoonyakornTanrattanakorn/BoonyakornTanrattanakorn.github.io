@@ -7,6 +7,7 @@ import AutomatedMeasuringEquipmentBody from '../site/content/projects/automated-
 import EmatchIgnitionModuleBody from '../site/content/projects/ematch-ignition-module/Body.jsx';
 import FpgaVideoPlayerBody from '../site/content/projects/fpga-video-player/Body.jsx';
 import SphSimulatorBody from '../site/content/projects/sph-simulator/Body.jsx';
+import { getProjectMedia } from '../site/src/content/index.js';
 
 vi.mock('@google/model-viewer', () => ({}));
 
@@ -92,19 +93,19 @@ describe('Interactive Media Components', () => {
   describe('Integration with Project Case Studies', () => {
     it('cursr-iv uses ModelViewer with FC.glb', () => {
       const html = renderToString(<CursrIvBody base="/" />);
-      expect(html).toContain('src="/projects/cursr-iv/FC.glb"');
+      expect(html).toContain(`src="${getProjectMedia('cursr-iv', 'FC.glb')}"`);
       expect(html).toContain('alt="CURSR-IV flight computer PCB"');
     });
 
     it('automated-measuring-equipment uses ModelViewer with ame.glb', () => {
       const html = renderToString(<AutomatedMeasuringEquipmentBody base="/" />);
-      expect(html).toContain('src="/projects/automated-measuring-equipment/ame.glb"');
+      expect(html).toContain(`src="${getProjectMedia('automated-measuring-equipment', 'ame.glb')}"`);
       expect(html).toContain('alt="AMIv2 instrumentation PCB"');
     });
 
     it('ematch-ignition-module uses ModelViewer with ignition_module.glb', () => {
       const html = renderToString(<EmatchIgnitionModuleBody base="/" />);
-      expect(html).toContain('src="/projects/ematch-ignition-module/ignition_module.glb"');
+      expect(html).toContain(`src="${getProjectMedia('ematch-ignition-module', 'ignition_module.glb')}"`);
       expect(html).toContain('alt="3D interactive model of the XSRT E-Match Ignition Module PCB"');
     });
 

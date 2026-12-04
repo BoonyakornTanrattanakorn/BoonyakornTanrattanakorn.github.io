@@ -1,9 +1,11 @@
-import { withBase } from '../../../src/utils/paths.js';
+import { createProjectMedia } from '../../../src/content/index.js';
 import ProjectFigure from '../../../src/components/ProjectFigure.jsx';
 
-export default function ThamroiBody({ base = '/' }) {
-  const adminDashboardImg = withBase('projects/thamroi/admin-dashboard.gif', base);
-  const postmanImg = withBase('projects/thamroi/postmanapi.png', base);
+const defaultMedia = createProjectMedia('thamroi');
+
+export default function ThamroiBody({ media = defaultMedia }) {
+  const adminDashboardImg = media('admin-dashboard.gif');
+  const postmanImg = media('postmanapi.png');
 
   return (
     <>

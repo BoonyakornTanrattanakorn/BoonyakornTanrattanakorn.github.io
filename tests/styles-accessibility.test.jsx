@@ -75,8 +75,8 @@ describe('styles, accessibility, and media performance', () => {
   });
 
   it('SPH thumbnail poster is lightweight compared to original GIF', () => {
-    const posterPath = path.resolve('public/projects/sph-simulator/sph-poster.png');
-    const gifPath = path.resolve('public/projects/sph-simulator/sph.gif');
+    const posterPath = path.resolve('site/content/projects/sph-simulator/sph-poster.png');
+    const gifPath = path.resolve('site/content/projects/sph-simulator/sph.gif');
 
     expect(fs.existsSync(posterPath)).toBe(true);
     expect(fs.existsSync(gifPath)).toBe(true);

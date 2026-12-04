@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createServer } from 'vite';
 import { resolveRouteFromPath, ALL_PROJECTS, ALL_WEBSITES, ALL_SKILLS } from '../site/src/content/data.js';
+import { getProjectMedia } from '../site/src/content/index.js';
 
 describe('dev mode and client-side routing resolution', () => {
   describe('resolveRouteFromPath', () => {
@@ -103,7 +104,8 @@ describe('dev mode and client-side routing resolution', () => {
     });
 
     it('serves project media (e.g. SPH poster) with correct image content type', async () => {
-      const res = await fetch(`http://localhost:${devPort}/projects/sph-simulator/sph-poster.png`);
+      const posterUrl = getProjectMedia('sph-simulator', 'sph-poster.png');
+      const res = await fetch(`http://localhost:${devPort}${posterUrl}`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toContain('image/png');
     });

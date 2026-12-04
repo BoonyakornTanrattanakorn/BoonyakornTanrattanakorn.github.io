@@ -1,8 +1,10 @@
-import { withBase } from '../../../src/utils/paths.js';
+import { createProjectMedia } from '../../../src/content/index.js';
 import ProjectFigure from '../../../src/components/ProjectFigure.jsx';
 
-export default function SphSimulatorBody({ base = '/' }) {
-  const gifSrc = withBase('projects/sph-simulator/sph.gif', base);
+const defaultMedia = createProjectMedia('sph-simulator');
+
+export default function SphSimulatorBody({ media = defaultMedia }) {
+  const gifSrc = media('sph.gif');
 
   return (
     <>

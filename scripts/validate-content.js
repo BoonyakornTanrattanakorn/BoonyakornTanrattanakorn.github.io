@@ -1,14 +1,25 @@
-import { validateAllContent } from '../site/src/content/validate.js';
+import { createServer } from 'vite';
 
-const result = validateAllContent({ rootDir: process.cwd() });
-if (!result.valid) {
-  console.error('Content validation failed with the following errors:');
-  for (const err of result.errors) {
-    console.error(` - ${err}`);
+const vite = await createServer({
+  server: { middlewareMode: true },
+  appType: 'custom',
+  optimizeDeps: { noDiscovery: true, include: [] },
+});
+
+try {
+  const { validateAllContent } = await vite.ssrLoadModule('/site/src/content/validate.js');
+  const result = validateAllContent();
+  if (!result.valid) {
+    console.error('Content validation failed with the following errors:');
+    for (const err of result.errors) {
+      console.error(` - ${err}`);
+    }
+    process.exitCode = 1;
+  } else {
+    console.log(
+      `Content validation passed successfully! (${result.counts.projects} projects, ${result.counts.websites} websites verified).`
+    );
   }
-  process.exit(1);
+} finally {
+  await vite.close();
 }
-
-console.log(
-  `Content validation passed successfully! (${result.counts.projects} projects, ${result.counts.websites} websites verified).`
-);

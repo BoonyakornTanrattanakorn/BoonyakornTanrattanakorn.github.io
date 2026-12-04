@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+.venv/
+
+# RenderCV byproducts
+*.typ
+CV/Boonyakorn_Tanrattanakorn_CV.md
+
+# Private resume variants
+resume/

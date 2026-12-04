@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 import { SITE_ORIGIN, normalizeBasePath, withBase } from '../site/src/utils/paths.js';
 import { escapeHtml, escapeJsonForScript } from '../site/src/utils/html.js';
+import { PROFILE } from '../site/content/profile.js';
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -77,7 +78,7 @@ async function runBuild() {
 
   // 5. Prerender each page
   console.log(`5. Prerendering ${allPages.length} pages...`);
-  const ogImageUrl = `${SITE_ORIGIN}${withBase('assets/avatar.jpg', base)}`;
+  const ogImageUrl = `${SITE_ORIGIN}${withBase(PROFILE.avatar.src, base)}`;
   for (const page of allPages) {
     const { html } = renderPage({
       componentKey: page.componentKey,

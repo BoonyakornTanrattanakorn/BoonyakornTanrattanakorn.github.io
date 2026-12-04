@@ -4,6 +4,7 @@ import path from 'node:path';
 import { getAllPages } from '../site/src/routes.js';
 import { verifyDistArtifacts } from '../scripts/verify-artifacts.js';
 import { escapeHtml } from '../site/src/utils/html.js';
+import { PROFILE } from '../site/content/profile.js';
 
 describe('Step 13: Final Regression and Architecture Verification', () => {
   const root = process.cwd();
@@ -60,8 +61,8 @@ describe('Step 13: Final Regression and Architecture Verification', () => {
   });
 
   it('both CV document formats exist and are non-empty in dist/CV', () => {
-    const htmlCv = path.join(distDir, 'CV', 'Boonyakorn_Tanrattanakorn_CV.html');
-    const pdfCv = path.join(distDir, 'CV', 'Boonyakorn_Tanrattanakorn_CV.pdf');
+    const htmlCv = path.join(distDir, PROFILE.cv.html);
+    const pdfCv = path.join(distDir, PROFILE.cv.pdf);
 
     expect(fs.existsSync(htmlCv)).toBe(true);
     expect(fs.existsSync(pdfCv)).toBe(true);

@@ -67,7 +67,7 @@ export default function ModelViewer({
   minCameraOrbit,
   maxCameraOrbit,
   shadowIntensity = 1,
-  style = {},
+  className = '',
   base = '/',
 }) {
   const [webGLSupported, setWebGLSupported] = useState(true);
@@ -107,22 +107,14 @@ export default function ModelViewer({
     }
   }, [src, base]);
 
-  const defaultStyle = {
-    width: '100%',
-    height: '400px',
-    borderRadius: '10px',
-    background: 'var(--border)',
-    margin: '16px 0 24px',
-    display: 'block',
-    ...style,
-  };
+  const canvasClassName = `model-viewer-canvas${className ? ` ${className}` : ''}`;
 
   if (!webGLSupported) {
     return (
-      <div className="model-fallback" role="region" aria-label={alt} style={defaultStyle}>
+      <div className={`model-fallback ${canvasClassName}`} role="region" aria-label={alt}>
         <p>3D interactive viewer requires WebGL, which is disabled or unsupported in this browser.</p>
         <p>
-          <a href={src} download className="btn-primary" style={{ padding: '6px 12px', fontSize: '0.85rem' }}>
+          <a href={src} download className="btn-primary btn-sm">
             Download 3D Model (.glb)
           </a>
         </p>
@@ -132,10 +124,10 @@ export default function ModelViewer({
 
   if (loadError) {
     return (
-      <div className="model-fallback model-error" role="alert" aria-label={alt} style={defaultStyle}>
+      <div className={`model-fallback model-error ${canvasClassName}`} role="alert" aria-label={alt}>
         <p className="error-msg">Failed to load 3D model asset.</p>
         <p>
-          <a href={src} download className="btn-primary" style={{ padding: '6px 12px', fontSize: '0.85rem' }}>
+          <a href={src} download className="btn-primary btn-sm">
             Download 3D Model (.glb)
           </a>
         </p>
@@ -144,21 +136,21 @@ export default function ModelViewer({
   }
 
   return (
-    <div className="model-viewer-wrapper" style={{ position: 'relative', width: '100%' }}>
+    <div className="model-viewer-wrapper">
       <model-viewer
         ref={viewerRef}
         src={src}
         alt={alt}
+        class={canvasClassName}
         camera-controls={cameraControls ? '' : undefined}
         auto-rotate={shouldAutoRotate ? '' : undefined}
         camera-orbit={cameraOrbit}
         min-camera-orbit={minCameraOrbit}
         max-camera-orbit={maxCameraOrbit}
         shadow-intensity={shadowIntensity}
-        style={defaultStyle}
       >
         <div slot="poster" className="model-poster-loading">
-          <span className="loading-text" style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
+          <span className="loading-text">
             {isViewerReady ? 'Loading 3D model…' : 'Preparing 3D viewer…'}
           </span>
         </div>

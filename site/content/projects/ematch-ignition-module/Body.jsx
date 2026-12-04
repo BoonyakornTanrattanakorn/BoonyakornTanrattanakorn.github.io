@@ -22,18 +22,12 @@ export default function EmatchIgnitionModuleBody({ base = '/', media = defaultMe
         minCameraOrbit="auto auto 10%"
         maxCameraOrbit="auto auto 300%"
         shadowIntensity={1}
-        style={{
-          width: '100%',
-          height: '420px',
-          borderRadius: '10px',
-          background: 'var(--border)',
-          margin: '16px 0 24px',
-        }}
+        className="model-viewer-canvas--tall"
         base={base}
       />
 
       <h2>Overview</h2>
-      <p className="demo-note" style={{ marginTop: '-6px', marginBottom: '14px' }}>
+      <p className="demo-note demo-note--tight">
         Subsystem of the{' '}
         <a href={withBase('projects/xsrt-rocket-test-bench/index.html', base)}>
           <strong>XSRT Hybrid Rocket Engine Test Bench</strong>

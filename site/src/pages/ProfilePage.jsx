@@ -9,7 +9,7 @@ export default function ProfilePage({ base = '/' }) {
         <img
           className="avatar"
           src={withBase(PROFILE.avatar.src, base)}
-          alt={PROFILE.name}
+          alt={PROFILE.avatar.alt}
         />
         <div>
           <h1>{PROFILE.name}</h1>
@@ -19,7 +19,7 @@ export default function ProfilePage({ base = '/' }) {
 
       <div className="body">
         <h2>About</h2>
-        <p>{PROFILE.profileAbout}</p>
+        <p>{PROFILE.profileBio}</p>
 
         <h2>Contact</h2>
         <p>

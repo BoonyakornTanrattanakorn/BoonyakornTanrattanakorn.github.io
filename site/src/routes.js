@@ -1,7 +1,6 @@
 import HomePage from './pages/HomePage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
-import ProjectsPage from './pages/ProjectsPage.jsx';
-import WebsitesPage from './pages/WebsitesPage.jsx';
+import CollectionPage from './pages/CollectionPage.jsx';
 import CvPage from './pages/CvPage.jsx';
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -47,8 +46,16 @@ export const MAIN_ROUTES = [
     description:
       'Selected engineering projects by Boonyakorn Tanrattanakorn — embedded systems, FPGA, simulation, and full-stack web.',
     componentKey: 'projects',
-    component: ProjectsPage,
-    getProps: () => ({ projects: ALL_PROJECTS }),
+    component: CollectionPage,
+    getProps: () => ({
+      currentNav: 'projects',
+      title: 'Portfolio',
+      lead: 'Selected projects and highlights. Click a card to read more.',
+      noun: 'projects',
+      isExternal: false,
+      mediaBase: 'projects/',
+      items: ALL_PROJECTS,
+    }),
   },
   {
     id: 'websites',
@@ -59,8 +66,16 @@ export const MAIN_ROUTES = [
     description:
       'Websites built by Boonyakorn Tanrattanakorn — live full-stack and front-end web applications.',
     componentKey: 'websites',
-    component: WebsitesPage,
-    getProps: () => ({ websites: ALL_WEBSITES }),
+    component: CollectionPage,
+    getProps: () => ({
+      currentNav: 'websites',
+      title: 'Websites',
+      lead: "Sites I've built. Clicking a card opens the live site in a new tab.",
+      noun: 'websites',
+      isExternal: true,
+      mediaBase: 'websites/',
+      items: ALL_WEBSITES,
+    }),
   },
   {
     id: 'cv',

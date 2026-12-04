@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
+import { PROFILE } from '../site/content/profile.js';
 
 export function verifyDistArtifacts({
   distDir = path.join(process.cwd(), 'dist'),
@@ -23,13 +24,13 @@ export function verifyDistArtifacts({
   }
 
   // 2. Check CV artifacts
-  const cvHtml = path.join(distDir, 'CV', 'Boonyakorn_Tanrattanakorn_CV.html');
-  const cvPdf = path.join(distDir, 'CV', 'Boonyakorn_Tanrattanakorn_CV.pdf');
+  const cvHtml = path.join(distDir, PROFILE.cv.html);
+  const cvPdf = path.join(distDir, PROFILE.cv.pdf);
   if (!fs.existsSync(cvHtml) || fs.statSync(cvHtml).size === 0) {
-    errors.push('Missing or empty CV HTML in dist/CV/Boonyakorn_Tanrattanakorn_CV.html');
+    errors.push(`Missing or empty CV HTML in dist/${PROFILE.cv.html}`);
   }
   if (!fs.existsSync(cvPdf) || fs.statSync(cvPdf).size === 0) {
-    errors.push('Missing or empty CV PDF in dist/CV/Boonyakorn_Tanrattanakorn_CV.pdf');
+    errors.push(`Missing or empty CV PDF in dist/${PROFILE.cv.pdf}`);
   }
 
   // 3. Check public assets
@@ -37,9 +38,9 @@ export function verifyDistArtifacts({
   if (!fs.existsSync(favicon) || fs.statSync(favicon).size === 0) {
     errors.push('Missing or empty dist/favicon.svg');
   }
-  const avatar = path.join(distDir, 'assets', 'avatar.jpg');
+  const avatar = path.join(distDir, PROFILE.avatar.src);
   if (!fs.existsSync(avatar) || fs.statSync(avatar).size === 0) {
-    errors.push('Missing or empty dist/assets/avatar.jpg');
+    errors.push(`Missing or empty dist/${PROFILE.avatar.src}`);
   }
   const meshopt = path.join(distDir, 'assets', 'vendor', 'meshopt_decoder.js');
   if (!fs.existsSync(meshopt) || fs.statSync(meshopt).size === 0) {

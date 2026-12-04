@@ -1,15 +1,16 @@
 import AppLayout from '../components/AppLayout.jsx';
+import TagList from '../components/TagList.jsx';
 import { PROFILE } from '../../content/profile.js';
 import { withBase } from '../utils/paths.js';
 
-export default function HomePage({ skills = [], projectCount = 9, base = '/' }) {
+export default function HomePage({ skills = [], projectCount = 0, base = '/' }) {
   return (
     <AppLayout currentNav="home" base={base}>
       <section className="hero">
         <img
           className="avatar"
           src={withBase(PROFILE.avatar.src, base)}
-          alt={PROFILE.name}
+          alt={PROFILE.avatar.alt}
         />
         <div>
           <h1>{PROFILE.name}</h1>
@@ -27,7 +28,7 @@ export default function HomePage({ skills = [], projectCount = 9, base = '/' }) 
 
       <section className="section-block">
         <h2>About</h2>
-        <p>{PROFILE.about[0]}</p>
+        <p>{PROFILE.about}</p>
       </section>
 
       <section className="section-block">
@@ -35,13 +36,7 @@ export default function HomePage({ skills = [], projectCount = 9, base = '/' }) 
         <div className="skill-groups" id="skill-groups">
           <div className="skill-card">
             <h3>Used across {projectCount} projects</h3>
-            <div className="tags">
-              {skills.map(({ tag }) => (
-                <span key={tag} className="tag">
-                  {tag}
-                </span>
-              ))}
-            </div>
+            <TagList tags={skills.map(({ tag }) => tag)} />
           </div>
         </div>
       </section>

@@ -13,12 +13,7 @@ export default function AutomatedMeasuringEquipmentBody({ base = '/', media = de
         alt="AMIv2 instrumentation PCB"
         cameraControls={true}
         autoRotate={true}
-        style={{
-          width: '100%',
-          height: '400px',
-          borderRadius: '10px',
-          background: '#e2e4e8',
-        }}
+        className="model-viewer-canvas--light"
         base={base}
       />
 

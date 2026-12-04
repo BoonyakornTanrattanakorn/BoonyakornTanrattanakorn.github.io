@@ -1,10 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { renderToString } from 'react-dom/server';
-import ProjectDetailPage, { PROJECT_BODIES } from '../site/src/pages/ProjectDetailPage.jsx';
+import ProjectDetailPage from '../site/src/pages/ProjectDetailPage.jsx';
 import { ThemeProvider } from '../site/src/theme/ThemeContext.jsx';
-import { THUMBNAIL_PLACEHOLDER } from '../site/src/components/ProjectLayout.jsx';
+import { THUMBNAIL_PLACEHOLDER } from '../site/src/utils/media.js';
 import { escapeHtml } from '../site/src/utils/html.js';
-import { ALL_PROJECTS, PROJECT_METAS, getProjectMedia } from '../site/src/content/index.js';
+import {
+  ALL_PROJECTS,
+  PROJECT_BODIES,
+  PROJECT_METAS,
+  getProjectMedia,
+} from '../site/src/content/index.js';
 
 describe('Project Case Studies and Narratives', () => {
   it('has a narrative body registered for all projects in content index', () => {

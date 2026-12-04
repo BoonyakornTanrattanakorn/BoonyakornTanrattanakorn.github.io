@@ -21,32 +21,23 @@ export default function Sidebar({ currentNav = 'home', base = '/' }) {
   return (
     <aside className="sidebar">
       <div className="profile">
-        <a
-          href={withBase('index.html', base)}
-          style={{
-            textDecoration: 'none',
-            color: 'inherit',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
+        <a href={withBase('index.html', base)} className="sidebar-profile-link">
           <img
             className="avatar"
             src={withBase(PROFILE.avatar.src, base)}
-            alt={PROFILE.name}
+            alt={PROFILE.avatar.alt}
           />
           <h1>{PROFILE.name}</h1>
           <p>
-            Computer Engineering
+            {PROFILE.department}
             <br />
-            Chulalongkorn University
+            {PROFILE.institution}
           </p>
         </a>
       </div>
 
       <span className="section-label">Menu</span>
-      <nav aria-label="Main Navigation" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      <nav aria-label="Main Navigation" className="sidebar-nav">
         {NAV_ITEMS.map((item) => {
           const isActive = currentNav === item.id;
           const href = withBase(item.path, base);

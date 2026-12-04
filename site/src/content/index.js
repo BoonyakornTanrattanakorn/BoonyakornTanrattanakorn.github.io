@@ -1,4 +1,5 @@
 import { aggregateSkills } from '../features/collections/selectors.js';
+import { isDirectMediaUrl } from '../utils/media.js';
 
 const projectMetaModules = import.meta.glob('../../content/projects/*/meta.json', {
   eager: true,
@@ -55,11 +56,6 @@ export function createProjectMedia(slug) {
   return (filename) => getProjectMedia(slug, filename);
 }
 
-export function getWebsiteMedia(id, filename) {
-  if (!filename) return '';
-  return WEBSITE_MEDIA[id]?.[filename] || '';
-}
-
 function compareByOrder(a, b) {
   const orderA = typeof a.order === 'number' ? a.order : Number.MAX_SAFE_INTEGER;
   const orderB = typeof b.order === 'number' ? b.order : Number.MAX_SAFE_INTEGER;
@@ -71,12 +67,7 @@ function resolveItemThumbnailUrl(mediaMap, id, thumbnail) {
   if (!thumbnail || typeof thumbnail !== 'string') return '';
   const trimmed = thumbnail.trim();
   if (!trimmed) return '';
-  if (
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('data:') ||
-    trimmed.startsWith('/')
-  ) {
+  if (isDirectMediaUrl(trimmed)) {
     return trimmed;
   }
   return mediaMap[id]?.[trimmed] || '';
@@ -100,19 +91,16 @@ export const ALL_PROJECTS = Object.entries(projectMetaModules)
   .filter(Boolean)
   .sort(compareByOrder);
 
-export const WEBSITE_METAS = {};
 export const ALL_WEBSITES = Object.entries(websiteMetaModules)
   .map(([modulePath, meta]) => {
     const match = modulePath.match(/\/websites\/([^/]+)\/meta\.json$/);
     if (!match) return null;
     const id = match[1];
-    const record = {
+    return {
       id,
       ...meta,
       thumbnailUrl: resolveItemThumbnailUrl(WEBSITE_MEDIA, id, meta.thumbnail),
     };
-    WEBSITE_METAS[id] = record;
-    return record;
   })
   .filter(Boolean)
   .sort(compareByOrder);

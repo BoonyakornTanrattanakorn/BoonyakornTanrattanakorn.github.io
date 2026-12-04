@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { withBase } from '../../utils/paths.js';
+import { resolveThumbnailUrl } from '../../utils/media.js';
+import MetaLine from '../../components/MetaLine.jsx';
+import TagList from '../../components/TagList.jsx';
 
 export default function Card({
   item,
@@ -15,29 +17,15 @@ export default function Card({
   const status = item.status ? String(item.status).toLowerCase() : null;
   const isArchived = status === 'archived';
 
-  let thumbnailSrc = null;
-  if (!imageError) {
-    if (item.thumbnailUrl) {
-      thumbnailSrc = item.thumbnailUrl;
-    } else if (item.thumbnail) {
-      const rawThumb = String(item.thumbnail).trim();
-      if (
-        rawThumb.startsWith('http://') ||
-        rawThumb.startsWith('https://') ||
-        rawThumb.startsWith('data:') ||
-        rawThumb.startsWith('/')
-      ) {
-        thumbnailSrc = rawThumb;
-      } else {
-        thumbnailSrc = withBase(`${mediaBase}${itemId}/${rawThumb}`, base);
-      }
-    }
-  }
-
-  const metaParts = [];
-  if (item.date) metaParts.push(item.date);
-  if (item.organization) metaParts.push(item.organization);
-  if (item.role) metaParts.push(item.role);
+  const thumbnailSrc = !imageError
+    ? resolveThumbnailUrl({
+        thumbnail: item.thumbnail,
+        thumbnailUrl: item.thumbnailUrl,
+        itemId,
+        mediaBase,
+        base,
+      })
+    : '';
 
   return (
     <a
@@ -76,23 +64,16 @@ export default function Card({
           )}
         </h3>
 
-        {metaParts.length > 0 && (
-          <div className="card-meta">
-            {metaParts.join(' \u00a0·\u00a0 ')}
-          </div>
-        )}
+        <MetaLine
+          className="card-meta"
+          date={item.date}
+          organization={item.organization}
+          role={item.role}
+        />
 
         <p>{item.summary || ''}</p>
 
-        {Array.isArray(item.tags) && item.tags.length > 0 && (
-          <div className="tags">
-            {item.tags.map((tag) => (
-              <span key={tag} className="tag">
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
+        <TagList tags={item.tags} />
       </div>
     </a>
   );

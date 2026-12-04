@@ -3,8 +3,7 @@ import { renderToString } from 'react-dom/server';
 import Card from '../site/src/features/collections/Card.jsx';
 import CollectionControls from '../site/src/features/collections/CollectionControls.jsx';
 import CollectionGrid from '../site/src/features/collections/CollectionGrid.jsx';
-import ProjectsPage from '../site/src/pages/ProjectsPage.jsx';
-import WebsitesPage from '../site/src/pages/WebsitesPage.jsx';
+import CollectionPage from '../site/src/pages/CollectionPage.jsx';
 import { ThemeProvider } from '../site/src/theme/ThemeContext.jsx';
 
 const SAMPLE_PROJECT = {
@@ -256,12 +255,18 @@ describe('Collection Components', () => {
     });
   });
 
-  describe('ProjectsPage and WebsitesPage Integration', () => {
-    it('renders ProjectsPage with prerendered projects', () => {
+  describe('CollectionPage Integration', () => {
+    it('renders projects collection with prerendered projects', () => {
       const html = renderToString(
         <ThemeProvider>
-          <ProjectsPage
-            projects={[SAMPLE_PROJECT]}
+          <CollectionPage
+            currentNav="projects"
+            title="Portfolio"
+            lead="Selected projects and highlights. Click a card to read more."
+            noun="projects"
+            isExternal={false}
+            mediaBase="projects/"
+            items={[SAMPLE_PROJECT]}
             base="/"
           />
         </ThemeProvider>
@@ -273,11 +278,17 @@ describe('Collection Components', () => {
       expect(html).toContain('href="/projects/cursr-iv/index.html"');
     });
 
-    it('renders WebsitesPage with prerendered websites and external links', () => {
+    it('renders websites collection with prerendered websites and external links', () => {
       const html = renderToString(
         <ThemeProvider>
-          <WebsitesPage
-            websites={[SAMPLE_WEBSITE_LIVE, SAMPLE_WEBSITE_ARCHIVED]}
+          <CollectionPage
+            currentNav="websites"
+            title="Websites"
+            lead="Sites I've built. Clicking a card opens the live site in a new tab."
+            noun="websites"
+            isExternal={true}
+            mediaBase="websites/"
+            items={[SAMPLE_WEBSITE_LIVE, SAMPLE_WEBSITE_ARCHIVED]}
             base="/"
           />
         </ThemeProvider>

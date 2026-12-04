@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createPreviewServer } from '../scripts/preview.js';
+import { PROFILE } from '../site/content/profile.js';
+import { withBase } from '../site/src/utils/paths.js';
 
 describe('static preview server and URL compatibility', () => {
   let serverSub;
@@ -86,11 +88,11 @@ describe('static preview server and URL compatibility', () => {
 
     it('serves CV HTML and PDF documents', async () => {
       const htmlRes = await fetch(
-        `http://localhost:${portSub}/sub/CV/Boonyakorn_Tanrattanakorn_CV.html`
+        `http://localhost:${portSub}${withBase(PROFILE.cv.html, '/sub/')}`
       );
       expect(htmlRes.status).toBe(200);
       const pdfRes = await fetch(
-        `http://localhost:${portSub}/sub/CV/Boonyakorn_Tanrattanakorn_CV.pdf`
+        `http://localhost:${portSub}${withBase(PROFILE.cv.pdf, '/sub/')}`
       );
       expect(pdfRes.status).toBe(200);
       expect(pdfRes.headers.get('content-type')).toBe('application/pdf');

@@ -40,7 +40,7 @@ export default function XsrtRocketTestBenchBody({ base = '/' }) {
         </li>
       </ul>
 
-      <p style={{ marginTop: '28px', color: 'var(--muted)', fontStyle: 'italic' }}>
+      <p className="wip-note">
         Full case study and documentation in progress.
       </p>
     </>

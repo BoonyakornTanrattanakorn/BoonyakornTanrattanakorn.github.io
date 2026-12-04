@@ -1,8 +1,6 @@
 import ProjectLayout from '../components/ProjectLayout.jsx';
-import { withBase } from '../utils/paths.js';
+import { resolveThumbnailUrl } from '../utils/media.js';
 import { PROJECT_BODIES, createProjectMedia, getProjectMedia } from '../content/index.js';
-
-export { PROJECT_BODIES };
 
 export default function ProjectDetailPage({
   slug,
@@ -19,20 +17,14 @@ export default function ProjectDetailPage({
   const BodyComponent = PROJECT_BODIES[slug];
   const media = createProjectMedia(slug);
 
-  let resolvedThumbnail = thumbnailUrl || '';
-  if (!resolvedThumbnail && thumbnail && typeof thumbnail === 'string' && thumbnail.trim() !== '') {
-    const trimmed = thumbnail.trim();
-    if (
-      trimmed.startsWith('http://') ||
-      trimmed.startsWith('https://') ||
-      trimmed.startsWith('data:') ||
-      trimmed.startsWith('/')
-    ) {
-      resolvedThumbnail = trimmed;
-    } else {
-      resolvedThumbnail = getProjectMedia(slug, trimmed) || withBase(`projects/${slug}/${trimmed}`, base);
-    }
-  }
+  const resolvedThumbnail = resolveThumbnailUrl({
+    thumbnail,
+    thumbnailUrl,
+    itemId: slug,
+    mediaBase: 'projects/',
+    base,
+    lookupMedia: (file) => getProjectMedia(slug, file),
+  });
 
   return (
     <ProjectLayout

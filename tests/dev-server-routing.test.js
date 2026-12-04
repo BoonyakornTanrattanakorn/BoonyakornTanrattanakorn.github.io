@@ -2,6 +2,8 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createServer } from 'vite';
 import { resolveRouteFromPath } from '../site/src/routes.js';
 import { ALL_PROJECTS, ALL_WEBSITES, ALL_SKILLS, getProjectMedia } from '../site/src/content/index.js';
+import { PROFILE } from '../site/content/profile.js';
+import { withBase } from '../site/src/utils/paths.js';
 
 describe('dev mode and client-side routing resolution', () => {
   describe('resolveRouteFromPath', () => {
@@ -33,8 +35,8 @@ describe('dev mode and client-side routing resolution', () => {
     it('resolves projects page with all projects data', () => {
       const r1 = resolveRouteFromPath('/projects.html', '/');
       expect(r1.componentKey).toBe('projects');
-      expect(r1.props.projects.length).toBe(9);
-      expect(r1.props.projects).toEqual(ALL_PROJECTS);
+      expect(r1.props.items.length).toBe(ALL_PROJECTS.length);
+      expect(r1.props.items).toEqual(ALL_PROJECTS);
 
       const r2 = resolveRouteFromPath('/sub/projects.html', '/sub/');
       expect(r2.componentKey).toBe('projects');
@@ -43,8 +45,8 @@ describe('dev mode and client-side routing resolution', () => {
     it('resolves websites page with all websites data', () => {
       const r1 = resolveRouteFromPath('/websites.html', '/');
       expect(r1.componentKey).toBe('websites');
-      expect(r1.props.websites.length).toBe(2);
-      expect(r1.props.websites).toEqual(ALL_WEBSITES);
+      expect(r1.props.items.length).toBe(ALL_WEBSITES.length);
+      expect(r1.props.items).toEqual(ALL_WEBSITES);
 
       const r2 = resolveRouteFromPath('/sub/websites.html', '/sub/');
       expect(r2.componentKey).toBe('websites');
@@ -111,15 +113,15 @@ describe('dev mode and client-side routing resolution', () => {
     });
 
     it('serves CV HTML document with text/html content type', async () => {
-      const res = await fetch(`http://localhost:${devPort}/CV/Boonyakorn_Tanrattanakorn_CV.html`);
+      const res = await fetch(`http://localhost:${devPort}${withBase(PROFILE.cv.html, '/')}`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toContain('text/html');
       const text = await res.text();
-      expect(text).toContain('Boonyakorn Tanrattanakorn');
+      expect(text).toContain(PROFILE.name);
     });
 
     it('serves CV PDF document with application/pdf content type', async () => {
-      const res = await fetch(`http://localhost:${devPort}/CV/Boonyakorn_Tanrattanakorn_CV.pdf`);
+      const res = await fetch(`http://localhost:${devPort}${withBase(PROFILE.cv.pdf, '/')}`);
       expect(res.status).toBe(200);
       expect(res.headers.get('content-type')).toContain('application/pdf');
     });

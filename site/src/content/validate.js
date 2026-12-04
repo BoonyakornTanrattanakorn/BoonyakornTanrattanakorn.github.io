@@ -5,6 +5,7 @@ import {
   PROJECT_MEDIA,
   WEBSITE_MEDIA,
 } from './index.js';
+import { isDirectMediaUrl } from '../utils/media.js';
 
 export const VALID_WEBSITE_STATUSES = ['live', 'wip', 'archived'];
 
@@ -68,13 +69,7 @@ export function validateMetadataRecord(
   // Thumbnail check (allow intentionally empty strings)
   if (item.thumbnail && typeof item.thumbnail === 'string' && item.thumbnail.trim() !== '') {
     const thumb = item.thumbnail.trim();
-    if (
-      mediaFiles &&
-      !thumb.startsWith('http://') &&
-      !thumb.startsWith('https://') &&
-      !thumb.startsWith('data:') &&
-      !thumb.startsWith('/')
-    ) {
+    if (mediaFiles && !isDirectMediaUrl(thumb)) {
       if (!mediaFiles[thumb]) {
         errors.push(`Referenced thumbnail file does not exist: "${thumb}"`);
       }

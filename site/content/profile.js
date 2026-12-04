@@ -4,6 +4,8 @@
 
 export const PROFILE = {
   name: 'Boonyakorn Tanrattanakorn',
+  department: 'Computer Engineering',
+  institution: 'Chulalongkorn University',
   headline: 'Computer Engineering student · Embedded Systems & FPGA · Full-Stack',
   subtitle: 'Computer Engineering · Chulalongkorn University',
   location: 'Nonthaburi, Thailand',
@@ -20,10 +22,9 @@ export const PROFILE = {
     src: 'assets/avatar.jpg',
     alt: 'Boonyakorn Tanrattanakorn',
   },
-  about: [
+  about:
     "I'm a Computer Engineering student at Chulalongkorn University who enjoys working close to the hardware — embedded systems, FPGAs, and signal/physics simulation — as well as shipping full-stack web applications end to end. The projects below span avionics, FPGA video, sensor stations, physics simulation, and a full-stack web app.",
-  ],
-  profileAbout:
+  profileBio:
     "I'm an embedded firmware engineer and student focusing on STM32/ESP32 firmware, FPGA design, and systems engineering. I build end-to-end prototypes and research-grade projects.",
   highlights: [
     'Embedded firmware on STM32 (C/C++) and ESP32',

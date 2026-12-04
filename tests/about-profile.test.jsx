@@ -4,6 +4,7 @@ import HomePage from '../site/src/pages/HomePage.jsx';
 import ProfilePage from '../site/src/pages/ProfilePage.jsx';
 import { ThemeProvider } from '../site/src/theme/ThemeContext.jsx';
 import { PROFILE } from '../site/content/profile.js';
+import { withBase } from '../site/src/utils/paths.js';
 
 describe('About and Profile Pages', () => {
   it('renders HomePage with build-time skills, avatar, and contact links', () => {
@@ -61,7 +62,7 @@ describe('About and Profile Pages', () => {
     expect(html).toContain(PROFILE.location);
 
     // PDF link
-    expect(html).toContain('href="/CV/Boonyakorn_Tanrattanakorn_CV.pdf"');
+    expect(html).toContain(`href="${withBase(PROFILE.cv.pdf, '/')}"`);
 
     // Highlights
     for (const h of PROFILE.highlights) {

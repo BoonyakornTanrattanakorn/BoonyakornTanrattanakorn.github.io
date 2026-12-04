@@ -2,8 +2,6 @@ import { useState, useEffect } from 'react';
 import { ThemeProvider } from './theme/ThemeContext.jsx';
 import { PAGE_COMPONENTS, resolveRouteFromPath, getPageTitle } from './routes.js';
 
-export { PAGE_COMPONENTS };
-
 export default function App({ componentKey: initialKey = 'home', props: initialProps = {}, base = '/' }) {
   const [currentRoute, setCurrentRoute] = useState({
     componentKey: initialKey,
@@ -26,18 +24,12 @@ export default function App({ componentKey: initialKey = 'home', props: initialP
       if (!anchor) return;
 
       const href = anchor.getAttribute('href');
-      if (!href) return;
-
-      // Do not intercept external links, new tabs, downloads, or anchor jumps
       if (
+        !href ||
         anchor.target === '_blank' ||
         anchor.hasAttribute('download') ||
         anchor.getAttribute('rel')?.includes('external') ||
         href.startsWith('#') ||
-        href.startsWith('mailto:') ||
-        href.startsWith('tel:') ||
-        href.startsWith('http://') ||
-        href.startsWith('https://') ||
         e.metaKey ||
         e.ctrlKey ||
         e.shiftKey ||
@@ -47,16 +39,26 @@ export default function App({ componentKey: initialKey = 'home', props: initialP
         return;
       }
 
-      // Check if link points to non-HTML asset
-      const cleanHref = href.split('?')[0].split('#')[0];
-      if (/\.(pdf|glb|png|jpg|jpeg|gif|svg|zip)$/i.test(cleanHref)) {
+      let targetUrl;
+      try {
+        targetUrl = new URL(anchor.href, window.location.href);
+      } catch {
         return;
       }
 
-      // Intercept and navigate via client-side routing
+      if (targetUrl.origin !== window.location.origin) {
+        return;
+      }
+
+      const resolved = resolveRouteFromPath(targetUrl.pathname, base);
+      if (resolved.componentKey === '404') {
+        return;
+      }
+
       e.preventDefault();
-      if (window.location.pathname + window.location.search !== href) {
-        window.history.pushState(null, '', href);
+      const nextUrl = targetUrl.pathname + targetUrl.search + targetUrl.hash;
+      if (window.location.pathname + window.location.search + window.location.hash !== nextUrl) {
+        window.history.pushState(null, '', nextUrl);
         handleLocationChange();
       }
     }

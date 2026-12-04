@@ -23,7 +23,7 @@ export default function CollectionControls({
         onChange={(e) => onQueryChange(e.target.value)}
       />
 
-      <label htmlFor="sort" style={{ marginLeft: '8px' }}>
+      <label htmlFor="sort" className="sort-label">
         Sort:
       </label>
       <select
@@ -39,7 +39,7 @@ export default function CollectionControls({
       </select>
 
       {allTags.length > 0 && (
-        <div id="tag-filters" style={{ display: 'inline-block', marginLeft: '12px' }}>
+        <div id="tag-filters" className="tag-filters">
           {allTags.map((tag) => {
             const isSelected = selectedSet.has(tag);
             return (
@@ -59,22 +59,7 @@ export default function CollectionControls({
       )}
 
       {/* Screen reader live announcement */}
-      <div
-        className="sr-only"
-        aria-live="polite"
-        role="status"
-        style={{
-          position: 'absolute',
-          width: '1px',
-          height: '1px',
-          padding: 0,
-          margin: '-1px',
-          overflow: 'hidden',
-          clip: 'rect(0, 0, 0, 0)',
-          whiteSpace: 'nowrap',
-          border: 0,
-        }}
-      >
+      <div className="sr-only" aria-live="polite" role="status">
         {hasError
           ? `Error loading ${noun}.`
           : totalResults === 0

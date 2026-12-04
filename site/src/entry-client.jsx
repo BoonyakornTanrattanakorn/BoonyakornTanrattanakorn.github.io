@@ -1,6 +1,6 @@
 import { hydrateRoot, createRoot } from 'react-dom/client';
 import App from './App.jsx';
-import { resolveRouteFromPath } from './content/data.js';
+import { resolveRouteFromPath } from './routes.js';
 import { normalizeBasePath } from './utils/paths.js';
 import './styles.css';
 

@@ -1,23 +1,8 @@
 import { useState, useEffect } from 'react';
 import { ThemeProvider } from './theme/ThemeContext.jsx';
-import HomePage from './pages/HomePage.jsx';
-import ProfilePage from './pages/ProfilePage.jsx';
-import ProjectsPage from './pages/ProjectsPage.jsx';
-import WebsitesPage from './pages/WebsitesPage.jsx';
-import CvPage from './pages/CvPage.jsx';
-import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
-import NotFoundPage from './pages/NotFoundPage.jsx';
-import { resolveRouteFromPath, getPageTitle } from './content/data.js';
+import { PAGE_COMPONENTS, resolveRouteFromPath, getPageTitle } from './routes.js';
 
-export const PAGE_COMPONENTS = {
-  home: HomePage,
-  profile: ProfilePage,
-  projects: ProjectsPage,
-  websites: WebsitesPage,
-  cv: CvPage,
-  'project-detail': ProjectDetailPage,
-  404: NotFoundPage,
-};
+export { PAGE_COMPONENTS };
 
 export default function App({ componentKey: initialKey = 'home', props: initialProps = {}, base = '/' }) {
   const [currentRoute, setCurrentRoute] = useState({

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createServer } from 'vite';
-import { resolveRouteFromPath, ALL_PROJECTS, ALL_WEBSITES, ALL_SKILLS } from '../site/src/content/data.js';
-import { getProjectMedia } from '../site/src/content/index.js';
+import { resolveRouteFromPath } from '../site/src/routes.js';
+import { ALL_PROJECTS, ALL_WEBSITES, ALL_SKILLS, getProjectMedia } from '../site/src/content/index.js';
 
 describe('dev mode and client-side routing resolution', () => {
   describe('resolveRouteFromPath', () => {

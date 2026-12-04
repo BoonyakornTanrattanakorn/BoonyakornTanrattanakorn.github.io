@@ -1,8 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { getMainPages, getProjectPages } from '../site/src/pages.js';
-import { ALL_PROJECTS } from '../site/src/content/index.js';
+import { getAllPages } from '../site/src/routes.js';
 import { verifyDistArtifacts } from '../scripts/verify-artifacts.js';
 import { escapeHtml } from '../site/src/utils/html.js';
 
@@ -11,15 +10,13 @@ describe('Step 13: Final Regression and Architecture Verification', () => {
   const distDir = path.join(root, 'dist');
 
   it('production artifact passes comprehensive artifact integrity verification', () => {
-    const result = verifyDistArtifacts({ distDir, projects: ALL_PROJECTS });
+    const result = verifyDistArtifacts({ distDir, pages: getAllPages() });
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
   });
 
   it('all 15 static HTML files contain prerendered semantic markup without relying on client JS', () => {
-    const mainPages = getMainPages();
-    const projectPages = getProjectPages(ALL_PROJECTS);
-    const allPages = [...mainPages, ...projectPages];
+    const allPages = getAllPages();
 
     expect(allPages.length).toBe(15);
 

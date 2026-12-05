@@ -6,7 +6,7 @@
     <title>Smoothed Particle Hydrodynamics Simulator — Boonyakorn Tanrattanakorn</title>
     <meta name="description" content="Real-time 2D fluid simulator in Godot using SPH; GPU-accelerated density and pressure computation via GLSL compute shaders." />
     <meta name="author" content="Boonyakorn Tanrattanakorn" />
-    <link rel="canonical" href="https://boonyakorntanrattanakorn.github.io/projects/sph-simulator/" />
+    <link rel="canonical" href="https://tanrattanakorn.com/projects/sph-simulator/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <!-- Open Graph / social preview -->
@@ -15,12 +15,12 @@
     <meta property="og:image:alt" content="Boonyakorn Tanrattanakorn" />
     <meta property="og:title" content="Smoothed Particle Hydrodynamics Simulator — Boonyakorn Tanrattanakorn" />
     <meta property="og:description" content="Real-time 2D fluid simulator in Godot using SPH; GPU-accelerated density and pressure computation via GLSL compute shaders." />
-    <meta property="og:image" content="https://boonyakorntanrattanakorn.github.io/assets/avatar.jpg" />
-    <meta property="og:url" content="https://boonyakorntanrattanakorn.github.io/projects/sph-simulator/" />
+    <meta property="og:image" content="https://tanrattanakorn.com/assets/avatar.jpg" />
+    <meta property="og:url" content="https://tanrattanakorn.com/projects/sph-simulator/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Smoothed Particle Hydrodynamics Simulator — Boonyakorn Tanrattanakorn" />
     <meta name="twitter:description" content="Real-time 2D fluid simulator in Godot using SPH; GPU-accelerated density and pressure computation via GLSL compute shaders." />
-    <meta name="twitter:image" content="https://boonyakorntanrattanakorn.github.io/assets/avatar.jpg" />
+    <meta name="twitter:image" content="https://tanrattanakorn.com/assets/avatar.jpg" />
 
     <!-- Theme before paint -->
     <script>
@@ -41,6 +41,6 @@
   <body>
     <div id="root"><div class="portfolio-app" data-component="project-detail"><a href="#main-content" class="skip-link">Skip to main content</a><main id="main-content" class="wrap" tabindex="-1"><a class="back" href="/projects.html">← Back to Portfolio</a><h1 id="project-title">Smoothed Particle Hydrodynamics Simulator</h1><div id="project-meta" class="meta">2025  ·  Personal Project  ·  Role: Simulation &amp; Graphics Developer</div><div id="project-tags" class="tags"><span class="tag">Godot</span><span class="tag">GLSL</span><span class="tag">GDScript</span><span class="tag">Simulation</span></div><figure class="inbody-figure"><img id="project-thumb" class="inbody-img thumbnail" src="/assets/sph-poster-CvOV8_NV.png" alt="Real-time 2D fluid simulator in Godot using SPH; GPU-accelerated density and pressure computation via GLSL compute shaders." loading="lazy"/><figcaption id="project-thumb-caption">Real-time 2D fluid simulator in Godot using SPH; GPU-accelerated density and pressure computation via GLSL compute shaders.</figcaption></figure><div class="body"><figure class="inbody-figure"><img class="inbody-img" src="/assets/sph-Cy_nOIVB.gif" alt="Smoothed Particle Hydrodynamics animated fluid simulation demo" loading="lazy"/><figcaption>Real-time 2D fluid simulation running on the GPU via GLSL compute shaders.</figcaption></figure><h2>Overview</h2><p>A real-time 2D fluid simulation built inside Godot 4 using the Smoothed Particle Hydrodynamics (SPH) method. All physics passes run on the GPU via GLSL compute shaders, enabling thousands of particles at interactive frame rates.</p><h2>Physics</h2><p>Each particle carries density ρ, pressure P, and velocity <strong>v</strong>. The simulation runs three compute passes per frame:</p><ul><li><strong>Density pass</strong> — accumulates SPH kernel contributions from neighbours within radius <em>h</em></li><li><strong>Force pass</strong> — computes pressure gradient and viscosity forces</li><li><strong>Integration pass</strong> — symplectic Euler, boundary collision response</li></ul><h2>GPU Architecture</h2><ul><li>Particle data stored in paired SSBOs (ping-pong), avoiding read-write hazards</li><li>Spatial hashing grid accelerates neighbour search from O(n²) to near O(n)</li><li>Rendering: instanced quads with per-particle colour mapped to speed magnitude</li></ul><h2>Github Repository</h2><p>The source code for this project is available on<!-- --> <a href="https://github.com/BoonyakornTanrattanakorn/SmoothedParticleHydrodynamics" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div></main></div></div>
     <script id="__PORTFOLIO_DATA__" type="application/json">{"componentKey":"project-detail","props":{"slug":"sph-simulator","title":"Smoothed Particle Hydrodynamics Simulator","summary":"Real-time 2D fluid simulator in Godot using SPH; GPU-accelerated density and pressure computation via GLSL compute shaders.","date":"2025","organization":"Personal Project","role":"Simulation \u0026 Graphics Developer","tags":["Godot","GLSL","GDScript","Simulation"],"thumbnail":"/assets/sph-poster-CvOV8_NV.png"},"base":"/"}</script>
-    <script type="module" crossorigin src="/assets/index-D0AqkA4p.js"></script>
+    <script type="module" crossorigin src="/assets/index-DJkQCoPL.js"></script>
   </body>
 </html>

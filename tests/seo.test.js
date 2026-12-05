@@ -5,9 +5,9 @@ import { buildPersonJsonLd, buildRobots, buildSitemap, pageUrl } from '../site/s
 
 describe('seo helpers', () => {
   it('uses directory URLs for index pages', () => {
-    expect(pageUrl('index.html')).toBe('https://boonyakorntanrattanakorn.github.io/');
+    expect(pageUrl('index.html')).toBe('https://tanrattanakorn.com/');
     expect(pageUrl('projects/cursr-iv/index.html')).toBe(
-      'https://boonyakorntanrattanakorn.github.io/projects/cursr-iv/'
+      'https://tanrattanakorn.com/projects/cursr-iv/'
     );
   });
 
@@ -21,12 +21,12 @@ describe('seo helpers', () => {
 
   it('lists indexable pages in the sitemap and skips noindex ones', () => {
     const xml = buildSitemap(getAllPages(), '/');
-    expect(xml).toContain('<loc>https://boonyakorntanrattanakorn.github.io/</loc>');
+    expect(xml).toContain('<loc>https://tanrattanakorn.com/</loc>');
     expect(xml).toContain('/projects/cursr-iv/</loc>');
     expect(xml).not.toContain('404.html');
   });
 
   it('points robots.txt at the sitemap', () => {
-    expect(buildRobots()).toContain('Sitemap: https://boonyakorntanrattanakorn.github.io/sitemap.xml');
+    expect(buildRobots()).toContain('Sitemap: https://tanrattanakorn.com/sitemap.xml');
   });
 });

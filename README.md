@@ -2,7 +2,7 @@
 
 Engineering portfolio built with **React 19** and **Vite**, statically prerendered to HTML at build time with client-side hydration, interactive 3D model viewers (`@google/model-viewer`), and dark/light theme support.
 
-**Live Site:** [https://boonyakorntanrattanakorn.github.io/](https://boonyakorntanrattanakorn.github.io/)
+**Live Site:** [https://tanrattanakorn.com/](https://tanrattanakorn.com/)
 
 ---
 
@@ -65,7 +65,7 @@ Requires **Node.js >= 20.0.0**.
 
 ### Base Path Override
 
-Production builds default to root `/` for `https://boonyakorntanrattanakorn.github.io/`. To build or preview under a subpath:
+Production builds default to root `/` for `https://tanrattanakorn.com/`. To build or preview under a subpath:
 
 ```bash
 BASE_PATH=/subpath/ npm run build
@@ -131,4 +131,4 @@ Deployment runs locally via [`gh-pages`](https://www.npmjs.com/package/gh-pages)
    ```bash
    npm run deploy
    ```
-   This runs `predeploy` (`npm run check && npm run build && npm run verify:artifacts`) and pushes the contents of `dist/` (including dotfiles and `.nojekyll`) to the `gh-pages` branch, serving the live site at [https://boonyakorntanrattanakorn.github.io/](https://boonyakorntanrattanakorn.github.io/).
+   This runs `predeploy` (`npm run check && npm run build && npm run verify:artifacts`) and pushes the contents of `dist/` (including dotfiles, `.nojekyll`, and `CNAME`) to the `gh-pages` branch, serving the live site at [https://tanrattanakorn.com/](https://tanrattanakorn.com/).

@@ -2,7 +2,7 @@
  * Path and URL utilities for handling base paths across deployment targets.
  */
 
-export const SITE_ORIGIN = 'https://boonyakorntanrattanakorn.github.io';
+export const SITE_ORIGIN = 'https://tanrattanakorn.com';
 
 export function normalizeBasePath(base) {
   if (!base || base === '/') return '/';

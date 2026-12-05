@@ -57,6 +57,10 @@ export function verifyDistArtifacts({
   }
 
   // 3. Check public assets
+  const cname = path.join(distDir, 'CNAME');
+  if (!fs.existsSync(cname) || fs.statSync(cname).size === 0) {
+    errors.push('Missing or empty dist/CNAME');
+  }
   const favicon = path.join(distDir, 'favicon.svg');
   if (!fs.existsSync(favicon) || fs.statSync(favicon).size === 0) {
     errors.push('Missing or empty dist/favicon.svg');

@@ -1,0 +1,19 @@
+{
+  "order": 3,
+  "title": "Limakhos — Thai Draughts (Makhos)",
+  "url": "https://tanrattanakorn.com/limakhos/",
+  "role": "Full-Stack Developer",
+  "date": "2026",
+  "organization": "Personal Project",
+  "status": "live",
+  "tags": [
+    "Rust",
+    "WebAssembly",
+    "TypeScript",
+    "Vite",
+    "Game AI",
+    "GitHub Pages"
+  ],
+  "thumbnail": "Limakhos.png",
+  "summary": "Play and study Thai checkers (Makhos) with an in-browser Rust/WebAssembly engine: game analysis, AI opponents, tactical puzzles, and an opening explorer."
+}
